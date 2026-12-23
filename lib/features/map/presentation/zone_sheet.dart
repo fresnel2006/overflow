@@ -9,6 +9,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/severity_style.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/badges.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../water_levels/presentation/station_providers.dart';
@@ -28,27 +29,22 @@ class ZoneSheet extends ConsumerWidget {
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.75),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: EdgeInsets.fromLTRB(20, 0, 20, 26 + MediaQuery.paddingOf(context).bottom),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  decoration: BoxDecoration(color: zone.risk.color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(12)),
-                  child: Icon(LucideIcons.mapPin, color: zone.risk.color),
-                ),
+                IconTile.circle(icon: LucideIcons.mapPin, color: zone.risk.textColor, background: zone.risk.softColor, iconSize: 24),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(zone.name, style: AppText.h3),
-                      const SizedBox(height: 6),
-                      StatusPill(label: zone.risk.label(l), color: zone.risk.color, background: zone.risk.color.withValues(alpha: 0.12), dot: zone.risk.color),
+                      Text(zone.name, style: AppText.h3.copyWith(fontSize: 18.5)),
+                      const SizedBox(height: 5),
+                      StatusPill(label: zone.risk.label(l), color: zone.risk.textColor, background: zone.risk.softColor, dot: zone.risk.color),
                     ],
                   ),
                 ),
@@ -57,49 +53,60 @@ class ZoneSheet extends ConsumerWidget {
             const SizedBox(height: 14),
             Text(zone.description, style: AppText.body),
             if (zone.lastFloodAt != null) ...[
-              const SizedBox(height: 8),
+              const SizedBox(height: 10),
               Row(
                 children: [
-                  const Icon(LucideIcons.calendar, size: 15, color: AppColors.textSecondary),
-                  const SizedBox(width: 8),
-                  Text(l.mapZoneLastFlood(Fmt.date(zone.lastFloodAt!)), style: AppText.caption),
+                  const Icon(LucideIcons.calendar, size: 18, color: AppColors.primary),
+                  const SizedBox(width: 9),
+                  Expanded(child: Text(l.mapZoneLastFlood(Fmt.date(zone.lastFloodAt!)), style: AppText.bodyMuted)),
                 ],
               ),
             ],
             const SizedBox(height: 18),
-            Text(l.mapZoneStations, style: AppText.title),
+            Text(l.mapZoneStations, style: AppText.h3.copyWith(fontSize: 16.5)),
             const SizedBox(height: 8),
             if (stations.isEmpty)
               Text(l.mapZoneNoStation, style: AppText.bodyMuted)
             else
               Container(
-                decoration: BoxDecoration(color: AppColors.surfaceMuted, borderRadius: BorderRadius.circular(AppRadius.md)),
-                child: Column(
-                  children: [
-                    for (final (i, s) in stations.indexed) ...[
-                      if (i > 0) const Divider(indent: 16, endIndent: 16),
-                      StationRow(
-                        station: s,
-                        onTap: () {
-                          Navigator.of(context).pop();
-                          context.push(Routes.station(s.id));
-                        },
-                      ),
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(color: AppColors.surfaceMuted, borderRadius: BorderRadius.circular(20)),
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: Column(
+                    children: [
+                      for (final (i, s) in stations.indexed) ...[
+                        if (i > 0) const CardDivider(),
+                        StationRow(
+                          station: s,
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            context.push(Routes.station(s.id));
+                          },
+                        ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
-            if (zone.twinSiteId != null) ...[
-              const SizedBox(height: 20),
-              PrimaryButton(
-                label: l.mapTwin,
-                icon: LucideIcons.box,
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  context.push(Routes.twin(site: zone.twinSiteId, station: stations.firstOrNull?.id));
-                },
-              ),
-            ],
+            const SizedBox(height: 18),
+            PrimaryButton(
+              label: l.mapTwin,
+              icon: LucideIcons.box,
+              onPressed: () {
+                Navigator.of(context).pop();
+                context.push(Routes.twin(site: zone.twinSiteId, station: stations.firstOrNull?.id));
+              },
+            ),
+            const SizedBox(height: 10),
+            OutlinePillButton(
+              label: l.mapAvoidZone,
+              leading: const Icon(LucideIcons.route, size: 19, color: AppColors.primary),
+              onPressed: () {
+                Navigator.of(context).pop();
+                context.push(Routes.safeRouteAvoiding(zone.id));
+              },
+            ),
           ],
         ),
       ),

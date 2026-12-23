@@ -52,6 +52,7 @@ class PrimaryButton extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
                 child: Center(
+                  heightFactor: 1,
                   child: loading
                       ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: foreground))
                       : Row(
@@ -97,6 +98,7 @@ class OutlinePillButton extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
             child: Center(
+              heightFactor: 1,
               child: loading
                   ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.2, color: foreground))
                   : Row(

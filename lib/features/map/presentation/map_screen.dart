@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:latlong2/latlong.dart';
+import 'package:latlong2/latlong.dart' hide Path;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/config/app_config.dart';
@@ -15,9 +15,9 @@ import '../../../core/services/geocoding_service.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/map_style.dart';
 import '../../../core/theme/severity_style.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../emergency/presentation/emergency_sheet.dart';
 import '../../water_levels/domain/station.dart';
@@ -54,6 +54,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   Place? _myPlace;
   var _resolvingPlace = false;
   String? _handledFocus;
+  String? _selected;
   // Lieux Mapbox correspondant a la recherche (en plus des zones a risque).
   List<Place> _places = const [];
   String _placesQuery = '';
@@ -105,14 +106,21 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     });
   }
 
-  void _openZone(RiskZone zone) {
+  Future<void> _openZone(RiskZone zone) async {
     _searchFocus.unfocus();
-    showModalBottomSheet<void>(
+    // La zone est centree dans la partie visible au-dessus de la feuille, et entouree de blanc.
+    final cam = _map.camera;
+    final zoom = cam.zoom < 14 ? 14.5 : cam.zoom;
+    final offset = 0.0026 * (1 << 14) / (1 << zoom.floor());
+    _map.move(LatLng(zone.lat - offset, zone.lon), zoom);
+    setState(() => _selected = zone.id);
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => ZoneSheet(zone: zone),
     );
+    if (mounted) setState(() => _selected = null);
   }
 
   void _onMapTap(LatLng p, List<RiskZone> zones) {
@@ -182,16 +190,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final stationList = stations.value ?? const <Station>[];
     if (zones.hasValue && stations.hasValue) _applyFocus(zoneList, stationList);
     final mapbox = ref.watch(appConfigProvider).mapboxToken;
+    final communes = ref.watch(communesProvider).value ?? abidjanCommunes;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: _satellite ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: Stack(
         children: [
           FlutterMap(
             mapController: _map,
             options: MapOptions(
               initialCenter: _abidjan,
-              initialZoom: 12.4,
+              initialZoom: 11.6,
               minZoom: 9,
               maxZoom: 18,
               backgroundColor: const Color(0xFFDDE6EE),
@@ -204,27 +213,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               },
             ),
             children: [
-              if (mapbox.isNotEmpty)
-                TileLayer(
-                  urlTemplate: 'https://api.mapbox.com/styles/v1/mapbox/${_satellite ? 'satellite-streets-v12' : 'streets-v12'}/tiles/256/{z}/{x}/{y}{r}?access_token={token}',
-                  additionalOptions: {'token': mapbox},
-                  userAgentPackageName: 'ci.esatic.overflow',
-                  retinaMode: RetinaMode.isHighDensity(context),
-                  maxNativeZoom: 20,
-                )
-              else if (_satellite) ...[
-                TileLayer(
-                  urlTemplate: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-                  userAgentPackageName: 'ci.esatic.overflow',
-                  maxNativeZoom: 18,
-                ),
-                TileLayer(
-                  urlTemplate: 'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-                  userAgentPackageName: 'ci.esatic.overflow',
-                  maxNativeZoom: 18,
-                ),
-              ] else
-                TileLayer(urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', userAgentPackageName: 'ci.esatic.overflow', maxNativeZoom: 19),
+              overflowTileLayer(mapboxToken: mapbox, look: _satellite ? MapLook.satellite : MapLook.light),
               CircleLayer(
                 circles: [
                   if (_me?.accuracyM != null)
@@ -238,15 +227,22 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     ),
                   for (final z in zoneList)
                     CircleMarker(
+                      // Disque de taille fixe sous l'epingle, lisible a tous les niveaux de zoom.
                       point: LatLng(z.lat, z.lon),
-                      radius: z.radiusM,
-                      useRadiusInMeter: true,
-                      color: z.risk.color.withValues(alpha: 0.32),
-                      borderColor: z.risk.color.withValues(alpha: 0.9),
-                      borderStrokeWidth: 1.5,
+                      radius: z.id == _selected ? 26 : 22,
+                      color: z.risk.color.withValues(alpha: z.id == _selected ? 0.55 : 0.45),
+                      borderColor: Colors.white.withValues(alpha: 0.9),
+                      borderStrokeWidth: z.id == _selected ? 4 : 2,
                     ),
                 ],
               ),
+              if (!_showStations)
+                MarkerLayer(
+                  markers: [
+                    for (final c in communes)
+                      Marker(point: LatLng(c.lat, c.lon), width: 140, height: 26, alignment: const Alignment(0, 2.2), child: _CommuneLabel(c.name)),
+                  ],
+                ),
               MarkerLayer(
                 markers: [
                   if (_showStations)
@@ -261,8 +257,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     Marker(
                       // En vue rapprochee, le pin est decale pour laisser voir le capteur au centre.
                       point: _showStations ? LatLng(z.lat + 0.0012, z.lon) : LatLng(z.lat, z.lon),
-                      width: 40,
-                      height: 44,
+                      width: 44,
+                      height: 50,
                       alignment: Alignment.topCenter,
                       child: _ZonePin(color: z.risk.color, label: z.name, onTap: () => _openZone(z)),
                     ),
@@ -275,7 +271,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           // Recherche + controles.
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+              padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -311,50 +307,50 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       }),
                     ),
                   ],
-                  const SizedBox(height: 12),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: Column(
+                  if (!_searchFocus.hasFocus) ...[
+                    const SizedBox(height: 14),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        DecoratedBox(
-                          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12), boxShadow: AppShadows.soft),
-                          child: Column(
-                            children: [
-                              IconButton(tooltip: l.mapZoomIn, onPressed: () => _zoom(1), icon: const Icon(LucideIcons.plus, size: 20)),
-                              Container(width: 24, height: 1, color: AppColors.divider),
-                              IconButton(tooltip: l.mapZoomOut, onPressed: () => _zoom(-1), icon: const Icon(LucideIcons.minus, size: 20)),
-                            ],
+                        Flexible(
+                          child: _MapPill(
+                            icon: LucideIcons.waves,
+                            label: l.floodedStreetsTitle,
+                            onTap: () => context.push(Routes.floodedStreets),
                           ),
                         ),
-                        const SizedBox(height: 10),
-                        _locating
-                            ? Container(
-                                width: 40,
-                                height: 40,
-                                padding: const EdgeInsets.all(11),
-                                decoration: const BoxDecoration(color: AppColors.surface, shape: BoxShape.circle),
-                                child: const CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : CircleIconButton(icon: LucideIcons.locateFixed, tooltip: l.mapMyPosition, iconColor: AppColors.primary, onPressed: _locate),
-                        const SizedBox(height: 10),
-                        CircleIconButton(
-                          icon: LucideIcons.layers,
-                          tooltip: _satellite ? l.mapPlan : l.mapSatellite,
-                          onPressed: () => setState(() => _satellite = !_satellite),
-                        ),
-                        const SizedBox(height: 10),
-                        CircleIconButton(
-                          icon: LucideIcons.siren,
-                          tooltip: l.mapEmergency,
-                          background: AppColors.danger,
-                          iconColor: Colors.white,
-                          onPressed: () => showEmergencySheet(context),
-                        ),
+                        const SizedBox(width: 10),
+                        _MapPill(icon: LucideIcons.siren, label: l.mapEmergency, danger: true, onTap: () => showEmergencySheet(context)),
                       ],
                     ),
-                  ),
+                  ],
                 ],
               ),
+            ),
+          ),
+
+          // Zoom, position et fond de carte, en bas a gauche au-dessus de la legende.
+          Positioned(
+            left: 16,
+            bottom: 128,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                DecoratedBox(
+                  decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(24), boxShadow: AppShadows.floating),
+                  child: Column(
+                    children: [
+                      _RoundAction(icon: LucideIcons.plus, tooltip: l.mapZoomIn, onTap: () => _zoom(1)),
+                      Container(width: 24, height: 1, color: AppColors.divider),
+                      _RoundAction(icon: LucideIcons.minus, tooltip: l.mapZoomOut, onTap: () => _zoom(-1)),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 10),
+                _RoundAction(icon: LucideIcons.locateFixed, tooltip: l.mapMyPosition, color: AppColors.primary, loading: _locating, floating: true, onTap: _locate),
+                const SizedBox(height: 10),
+                _RoundAction(icon: LucideIcons.layers, tooltip: _satellite ? l.mapPlan : l.mapSatellite, floating: true, onTap: () => setState(() => _satellite = !_satellite)),
+              ],
             ),
           ),
 
@@ -375,8 +371,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           Positioned(
             left: 16,
             right: 16,
-            bottom: 16,
-            child: _LegendCard(updatedAt: stationList.isEmpty ? null : stationList.first.updatedAt, satellite: _satellite, mapbox: mapbox.isNotEmpty),
+            bottom: 14,
+            child: _LegendCard(updatedAt: stationList.isEmpty ? null : stationList.first.updatedAt, attribution: mapAttribution(mapbox)),
           ),
         ],
       ),
@@ -391,38 +387,151 @@ class _SearchBar extends StatelessWidget {
   final ValueChanged<String> onChanged;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(borderRadius: BorderRadius.circular(30), boxShadow: AppShadows.card),
-    child: TextField(
-      controller: controller,
-      focusNode: focusNode,
-      onChanged: onChanged,
-      textInputAction: TextInputAction.search,
-      style: AppText.body,
-      decoration: InputDecoration(
-        hintText: context.l10n.mapSearchHint,
-        prefixIcon: const Icon(LucideIcons.search, size: 19, color: AppColors.textSecondary),
-        suffixIcon: controller.text.isEmpty
-            ? null
-            : IconButton(
-                tooltip: context.l10n.commonClose,
-                icon: const Icon(LucideIcons.x, size: 18),
-                onPressed: () {
-                  controller.clear();
-                  onChanged('');
-                  focusNode.unfocus();
-                },
-              ),
-        contentPadding: const EdgeInsets.symmetric(vertical: 13),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
-        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(30),
-          borderSide: const BorderSide(color: AppColors.primary),
+  Widget build(BuildContext context) {
+    const none = OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(52)), borderSide: BorderSide.none);
+    return DecoratedBox(
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(52), boxShadow: AppShadows.floating),
+      child: TextField(
+        controller: controller,
+        focusNode: focusNode,
+        onChanged: onChanged,
+        textInputAction: TextInputAction.search,
+        style: AppText.body.copyWith(fontSize: 14.5),
+        decoration: InputDecoration(
+          hintText: context.l10n.mapSearchHint,
+          hintStyle: AppText.body.copyWith(fontSize: 14.5, color: AppColors.textSecondary),
+          prefixIcon: const Padding(padding: EdgeInsets.only(left: 18, right: 12), child: Icon(LucideIcons.search, size: 20, color: AppColors.textSecondary)),
+          prefixIconConstraints: const BoxConstraints(minWidth: 0, minHeight: 0),
+          suffixIcon: controller.text.isEmpty
+              ? null
+              : IconButton(
+                  tooltip: context.l10n.commonClose,
+                  icon: const Icon(LucideIcons.x, size: 18),
+                  onPressed: () {
+                    controller.clear();
+                    onChanged('');
+                    focusNode.unfocus();
+                  },
+                ),
+          contentPadding: const EdgeInsets.symmetric(vertical: 15),
+          border: none,
+          enabledBorder: none,
+          focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(52)), borderSide: BorderSide(color: AppColors.primary)),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+/// Pilule flottante sur la carte : "Rues inondees" (blanche) et "Urgence" (rouge).
+class _MapPill extends StatelessWidget {
+  const _MapPill({required this.icon, required this.label, required this.onTap, this.danger = false});
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool danger;
+
+  @override
+  Widget build(BuildContext context) {
+    final fg = danger ? Colors.white : AppColors.textPrimary;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(48),
+        color: danger ? null : AppColors.surface,
+        gradient: danger ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: AppColors.dangerButton) : null,
+        boxShadow: AppShadows.floating,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(danger ? 15 : 14, 8, danger ? 18 : 17, 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 20, color: danger ? Colors.white : AppColors.primary),
+                  const SizedBox(width: 8),
+                  Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.title.copyWith(fontSize: danger ? 14.5 : 14, fontWeight: danger ? FontWeight.w700 : FontWeight.w600, color: fg))),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Bouton rond de 48 (zoom, position, fond de carte).
+class _RoundAction extends StatelessWidget {
+  const _RoundAction({required this.icon, required this.tooltip, required this.onTap, this.color = AppColors.textPrimary, this.loading = false, this.floating = false});
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+  final Color color;
+  final bool loading;
+  final bool floating;
+
+  @override
+  Widget build(BuildContext context) {
+    final button = Material(
+      color: floating ? AppColors.surface : Colors.transparent,
+      shape: const CircleBorder(),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: loading ? null : onTap,
+        child: SizedBox(
+          width: 48,
+          height: 48,
+          child: Center(
+            child: loading ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2)) : Icon(icon, size: 21, color: color),
+          ),
+        ),
+      ),
+    );
+    return Tooltip(
+      message: tooltip,
+      child: floating ? DecoratedBox(decoration: const BoxDecoration(shape: BoxShape.circle, boxShadow: AppShadows.floating), child: button) : button,
+    );
+  }
+}
+
+/// Nom d'une commune, blanc cerne de bleu nuit pour rester lisible sur la photo satellite.
+class _CommuneLabel extends StatelessWidget {
+  const _CommuneLabel(this.name);
+  final String name;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = AppText.title.copyWith(fontSize: 13.5, fontWeight: FontWeight.w700, height: 1.2);
+    return IgnorePointer(
+      child: MediaQuery.withNoTextScaling(
+        child: Center(
+          child: Stack(
+            children: [
+              Text(
+                name,
+                maxLines: 1,
+                style: style.copyWith(
+                  foreground: Paint()
+                    ..style = PaintingStyle.stroke
+                    ..strokeWidth = 3
+                    ..strokeJoin = StrokeJoin.round
+                    ..color = AppColors.waterDeep,
+                ),
+              ),
+              Text(name, maxLines: 1, style: style.copyWith(color: Colors.white)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _SearchResults extends StatelessWidget {
@@ -476,14 +585,43 @@ class _ZonePin extends StatelessWidget {
     label: label,
     child: GestureDetector(
       onTap: onTap,
-      child: Icon(
-        Icons.location_on,
-        size: 40,
-        color: color,
-        shadows: const [Shadow(color: Color(0x55000000), blurRadius: 6, offset: Offset(0, 2))],
-      ),
+      behavior: HitTestBehavior.opaque,
+      child: CustomPaint(size: const Size(44, 50), painter: _PinPainter(color)),
     ),
   );
+}
+
+/// Epingle coloree, cernee de blanc, avec un point blanc au centre.
+class _PinPainter extends CustomPainter {
+  const _PinPainter(this.color);
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final r = w * 0.36;
+    final c = Offset(w / 2, r + 3);
+    final tip = Offset(w / 2, size.height - 2);
+    final path = Path()
+      ..moveTo(tip.dx, tip.dy)
+      ..cubicTo(c.dx - r * 0.55, tip.dy - r * 0.9, c.dx - r, c.dy + r * 0.75, c.dx - r, c.dy)
+      ..arcToPoint(Offset(c.dx + r, c.dy), radius: Radius.circular(r))
+      ..cubicTo(c.dx + r, c.dy + r * 0.75, c.dx + r * 0.55, tip.dy - r * 0.9, tip.dx, tip.dy)
+      ..close();
+    canvas.drawShadow(path, const Color(0xFF081E3C), 3, false);
+    canvas.drawPath(path, Paint()..color = color);
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.5
+        ..color = Colors.white,
+    );
+    canvas.drawCircle(c, r * 0.38, Paint()..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(_PinPainter old) => old.color != color;
 }
 
 class _StationDot extends StatelessWidget {
@@ -525,53 +663,58 @@ class _MeDot extends StatelessWidget {
 }
 
 class _LegendCard extends StatelessWidget {
-  const _LegendCard({required this.updatedAt, required this.satellite, this.mapbox = false});
+  const _LegendCard({required this.updatedAt, required this.attribution});
   final DateTime? updatedAt;
-  final bool satellite;
-  final bool mapbox;
+  final String attribution;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 10),
-      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.lg), boxShadow: AppShadows.card),
+      padding: const EdgeInsets.fromLTRB(18, 13, 18, 11),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.lg), boxShadow: AppShadows.floating),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(l.mapLegend, style: AppText.title.copyWith(fontSize: 13)),
+          Row(
+            children: [
+              Expanded(child: Text(l.mapLegend, style: AppText.title.copyWith(fontSize: 14.5))),
+              const SizedBox(width: 8),
+              Text(l.commonUpdatedAt(Fmt.time(updatedAt ?? DateTime.now())), style: AppText.caption.copyWith(fontSize: 12)),
+            ],
+          ),
           const SizedBox(height: 8),
           Wrap(
-            spacing: 14,
+            spacing: 18,
             runSpacing: 6,
             children: [
               for (final r in [RiskLevel.high, RiskLevel.medium, RiskLevel.low])
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Container(
-                      width: 9,
-                      height: 9,
-                      decoration: BoxDecoration(color: r.color, shape: BoxShape.circle),
-                    ),
+                    Container(width: 11, height: 11, decoration: BoxDecoration(color: r.color, shape: BoxShape.circle)),
                     const SizedBox(width: 6),
-                    Text(r.label(l), style: AppText.caption.copyWith(color: AppColors.textPrimary)),
+                    Text(r.legend(l), style: AppText.caption.copyWith(fontSize: 12.5, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
                   ],
                 ),
             ],
           ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(child: Text(l.mapLastUpdate(Fmt.time(updatedAt ?? DateTime.now())), style: AppText.caption.copyWith(fontSize: 10.5))),
-              Text(mapbox ? '© Mapbox © OpenStreetMap' : (satellite ? '© Esri, OpenStreetMap' : '© OpenStreetMap'), style: AppText.caption.copyWith(fontSize: 9, color: AppColors.textMuted)),
-            ],
-          ),
+          const SizedBox(height: 7),
+          Text(attribution, style: AppText.caption.copyWith(fontSize: 10.5)),
         ],
       ),
     );
   }
+}
+
+extension on RiskLevel {
+  /// "Risque eleve", "Moyen", "Faible" : la legende reste courte.
+  String legend(AppLocalizations l) => switch (this) {
+    RiskLevel.high => l.riskHigh,
+    RiskLevel.medium => l.mapLegendMedium,
+    RiskLevel.low => l.mapLegendLow,
+  };
 }
 
 /// "Vous etes ici" : adresse exacte (Mapbox) et precision du GPS.

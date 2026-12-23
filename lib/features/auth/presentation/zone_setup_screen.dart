@@ -5,7 +5,9 @@ import '../../../core/errors/app_exception.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/buttons.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/headers.dart';
+import '../../../core/widgets/water_waves.dart';
 import '../../profile/presentation/widgets/commune_picker.dart';
 import 'auth_providers.dart';
 
@@ -37,30 +39,54 @@ class _ZoneSetupScreenState extends ConsumerState<ZoneSetupScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final pad = MediaQuery.paddingOf(context);
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Padding(padding: EdgeInsets.fromLTRB(20, 16, 20, 0), child: Align(alignment: Alignment.centerLeft, child: BrandWordmark())),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(l.authZoneTitle, style: AppText.h1),
-                  const SizedBox(height: 6),
-                  Text(l.authZoneSubtitle, style: AppText.bodyMuted),
-                ],
+      body: Stack(
+        children: [
+          const PageSky(height: 330),
+          Positioned.fill(
+            child: CommunePicker(
+              selected: _selected,
+              onSelected: (c) => setState(() => _selected = c.name),
+              bottomPadding: 150 + pad.bottom,
+              header: Padding(
+                padding: EdgeInsets.fromLTRB(0, pad.top, 0, 0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(padding: EdgeInsets.fromLTRB(16, 16, 16, 0), child: BrandWordmark(logoSize: 32, fontSize: 19)),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l.authZoneTitle, style: AppText.h1.copyWith(fontSize: 28)),
+                          const SizedBox(height: 6),
+                          Text(l.authZoneSubtitle, style: AppText.bodyMuted),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-            Expanded(child: CommunePicker(selected: _selected, onSelected: (c) => setState(() => _selected = c.name))),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-              child: PrimaryButton(label: l.authZoneConfirm, loading: _saving, onPressed: _selected == null ? null : _confirm),
+          ),
+          // Bouton blanc pose dans les vagues, toujours visible.
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: WaterWaves(
+              height: 134 + pad.bottom,
+              crest: 28,
+              padding: EdgeInsets.fromLTRB(20, 0, 20, 18 + pad.bottom),
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: PrimaryButton(label: l.authZoneConfirm, color: Colors.white, foreground: AppColors.heroEnd, loading: _saving, onPressed: _selected == null ? null : _confirm),
+              ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

@@ -9,10 +9,11 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/headers.dart';
+import '../../../core/widgets/water_waves.dart';
 import '../../auth/presentation/auth_providers.dart';
-import 'abidjan_skyline.dart';
 
-/// Ecran d'accueil (maquette 1) : logo, slogan, photo d'Abidjan et bouton "Commencer".
+/// Ecran d'accueil (maquette 1) : ciel bleu, logo dans un cercle blanc, photo du Plateau
+/// fondue dans le ciel et bouton blanc "Commencer" pose dans les vagues.
 class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
@@ -20,70 +21,95 @@ class WelcomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final restoring = ref.watch(authStateProvider).isLoading;
-    final size = MediaQuery.sizeOf(context);
-    final compact = size.height < 700;
+    final pad = MediaQuery.paddingOf(context);
+    final compact = MediaQuery.sizeOf(context).height < 700;
+    final logo = compact ? 104.0 : 134.0;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        backgroundColor: AppColors.brand,
-        body: Stack(
-          children: [
-            const Positioned.fill(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF3599E5), Color(0xFF5AA7DC)]),
+        backgroundColor: AppColors.sky.first,
+        body: LayoutBuilder(
+          builder: (context, box) => Stack(
+            fit: StackFit.expand,
+            children: [
+              const Positioned.fill(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF155FB6), Color(0xFF2E83D8), Color(0xFF8CC4F2)], stops: [0, 0.45, 0.7]),
+                  ),
                 ),
               ),
-            ),
-            // Photo d'Abidjan (assets/images/splash_abidjan.jpg si present, sinon illustration vectorielle).
-            Positioned(left: 0, right: 0, bottom: 70, height: size.height * 0.46, child: const AbidjanSkyline()),
-            SafeArea(
-              child: Column(
-                children: [
-                  SizedBox(height: compact ? 12 : 24),
-                  Container(
-                    width: compact ? 104 : 124,
-                    height: compact ? 104 : 124,
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 24, offset: const Offset(0, 8))],
-                    ),
-                    child: const OverflowLogo(size: 108),
+              // Le Plateau vu de la lagune, fondu dans le ciel par le haut.
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 94 + pad.bottom,
+                height: box.maxHeight * 0.5,
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (r) => const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Colors.transparent, Colors.black], stops: [0, 0.34]).createShader(r),
+                  child: Image.asset(
+                    'assets/images/design/plateau_large.jpg',
+                    fit: BoxFit.cover,
+                    alignment: const Alignment(0.16, 0),
+                    cacheWidth: box.maxWidth > 0 ? (box.maxWidth * MediaQuery.devicePixelRatioOf(context)).round() : null,
+                    semanticLabel: l.welcomePhotoLabel,
                   ),
-                  const SizedBox(height: 18),
-                  Text(l.appName, style: AppText.display.copyWith(color: Colors.white, fontSize: compact ? 32 : 38, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
-                  const SizedBox(height: 2),
-                  Text(l.appTagline, style: AppText.body.copyWith(color: Colors.white.withValues(alpha: 0.92), fontWeight: FontWeight.w500)),
-                  const SizedBox(height: 22),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 40),
-                    child: Text(
-                      l.splashHeadline,
-                      textAlign: TextAlign.center,
-                      style: AppText.h3.copyWith(color: Colors.white, fontSize: compact ? 16 : 18, fontWeight: FontWeight.w700, height: 1.35),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: Container(
-                width: double.infinity,
-                padding: EdgeInsets.fromLTRB(24, 22, 24, 22 + MediaQuery.paddingOf(context).bottom),
-                decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
-                child: PrimaryButton(
-                  label: l.splashStart,
-                  color: AppColors.brand,
-                  loading: restoring,
-                  onPressed: () => context.push(Routes.login),
                 ),
               ),
-            ),
-          ],
+              SafeArea(
+                child: SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: Column(
+                    children: [
+                      SizedBox(height: compact ? 14 : 30),
+                      Container(
+                        width: logo,
+                        height: logo,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(color: Colors.white.withValues(alpha: 0.18), spreadRadius: 12),
+                            const BoxShadow(color: Color(0x800A3C82), blurRadius: 44, offset: Offset(0, 24), spreadRadius: -12),
+                          ],
+                        ),
+                        child: Center(child: OverflowLogo(size: logo * 0.88)),
+                      ),
+                      SizedBox(height: compact ? 16 : 24),
+                      Text(l.appName, style: AppText.display.copyWith(color: Colors.white, fontSize: compact ? 36 : 43, fontWeight: FontWeight.w800, letterSpacing: -0.6)),
+                      const SizedBox(height: 4),
+                      Text(l.appTagline, style: AppText.body.copyWith(color: Colors.white, fontSize: 15.5, fontWeight: FontWeight.w500)),
+                      const SizedBox(height: 18),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 34),
+                        child: Text(
+                          l.splashHeadline,
+                          textAlign: TextAlign.center,
+                          style: AppText.h3.copyWith(color: Colors.white, fontSize: compact ? 18 : 20, height: 1.3),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: WaterWaves(
+                  height: 178 + pad.bottom,
+                  crest: 64,
+                  padding: EdgeInsets.fromLTRB(24, 0, 24, 34 + pad.bottom),
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: PrimaryButton(label: l.splashStart, color: Colors.white, foreground: AppColors.heroEnd, height: 58, loading: restoring, onPressed: () => context.push(Routes.login)),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

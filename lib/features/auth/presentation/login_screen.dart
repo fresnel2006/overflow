@@ -81,12 +81,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       card: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const SizedBox(height: 6),
           PhoneField(controller: _phone, errorText: _phoneError, onSubmitted: (_) => _sendCode()),
           const SizedBox(height: 18),
           PrimaryButton(label: l.authSendCode, color: AppColors.brand, loading: _sending, onPressed: _google ? null : _sendCode),
           const OrDivider(),
-          OutlinePillButton(label: l.authContinueGoogle, leading: const GoogleLogo(), loading: _google, onPressed: _sending ? null : _signInWithGoogle),
+          OutlinePillButton(label: l.authContinueGoogle, foreground: AppColors.textPrimary, leading: const GoogleLogo(), loading: _google, onPressed: _sending ? null : _signInWithGoogle),
           FormErrorText(_error),
           if (demo) ...[
             const SizedBox(height: 14),

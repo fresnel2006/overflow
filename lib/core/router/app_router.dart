@@ -13,6 +13,8 @@ import '../../features/auth/presentation/otp_screen.dart';
 import '../../features/auth/presentation/register_screen.dart';
 import '../../features/auth/presentation/zone_setup_screen.dart';
 import '../../features/digital_twin/presentation/digital_twin_screen.dart';
+import '../l10n/l10n.dart';
+import '../widgets/coming_soon.dart';
 import '../../features/home/presentation/app_shell.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/map/presentation/map_screen.dart';
@@ -66,6 +68,19 @@ abstract final class Routes {
   static const assistantPath = '/assistant';
   static const twinPath = '/twin';
 
+  // Nouvelles fonctions
+  static const safeRoute = '/safe-route';
+  static const shelters = '/shelters';
+  static const family = '/family';
+  static const kit = '/kit';
+  static const guide = '/guide';
+  static const floodedStreets = '/flooded-streets';
+  static const checkAddress = '/check-address';
+  static const myTrips = '/my-trips';
+  static const afterFlood = '/after-flood';
+  static const community = '/community';
+  static const simpleMode = '/simple';
+
   static String station(String id) => '/station/$id';
   static String alert(String id) => '/alert/$id';
   static String article(String id) => '/awareness/$id';
@@ -75,11 +90,27 @@ abstract final class Routes {
   static String alertsFilter(String filter) => '$alerts?filter=$filter';
   static String assistant({String? alertId, String? question}) =>
       Uri(path: assistantPath, queryParameters: {'alert': ?alertId, 'q': ?question}).toString();
+  static String safeRouteAvoiding(String zoneId) => '$safeRoute?avoid=$zoneId';
   static String twin({String? site, String? station}) =>
       Uri(path: twinPath, queryParameters: {'site': ?site, 'station': ?station}).toString();
 }
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
+
+/// Fonctions en preparation : leur ecran arrive dans un prochain lot.
+final List<(String, String Function(AppLocalizations))> _upcoming = [
+  (Routes.safeRoute, (l) => l.routeSafeTitle),
+  (Routes.shelters, (l) => l.sheltersTitle),
+  (Routes.family, (l) => l.familyTitle),
+  (Routes.kit, (l) => l.kitTitle),
+  (Routes.guide, (l) => l.guideTitle),
+  (Routes.floodedStreets, (l) => l.floodedStreetsTitle),
+  (Routes.checkAddress, (l) => l.checkAddressTitle),
+  (Routes.myTrips, (l) => l.myTripsTitle),
+  (Routes.afterFlood, (l) => l.afterFloodTitle),
+  (Routes.community, (l) => l.communityTitle),
+  (Routes.simpleMode, (l) => l.simpleModeTitle),
+];
 
 const _publicRoutes = {Routes.welcome, Routes.login, Routes.register, Routes.otp, Routes.terms};
 
@@ -190,6 +221,8 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: Routes.twinPath,
         builder: (_, s) => DigitalTwinScreen(siteId: s.uri.queryParameters['site'], stationId: s.uri.queryParameters['station']),
       ),
+      for (final (path, title) in _upcoming)
+        GoRoute(parentNavigatorKey: rootNavigatorKey, path: path, builder: (context, _) => ComingSoonScreen(title: title(context.l10n))),
     ],
   );
 });

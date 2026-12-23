@@ -30,6 +30,18 @@ extension RiskStyle on RiskLevel {
     RiskLevel.medium => AppColors.riskMedium,
     RiskLevel.low => AppColors.riskLow,
   };
+
+  Color get softColor => switch (this) {
+    RiskLevel.high => const Color(0xFFFDE7E8),
+    RiskLevel.medium => AppColors.warningSoft,
+    RiskLevel.low => AppColors.primarySoft,
+  };
+
+  Color get textColor => switch (this) {
+    RiskLevel.high => AppColors.dangerText,
+    RiskLevel.medium => AppColors.warningText,
+    RiskLevel.low => AppColors.primary,
+  };
 }
 
 extension TrendStyle on Trend {

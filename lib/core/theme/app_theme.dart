@@ -83,7 +83,9 @@ abstract final class AppTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 17),
         hintStyle: AppText.body.copyWith(color: AppColors.textMuted),
         labelStyle: AppText.body.copyWith(color: AppColors.textSecondary),
-        floatingLabelStyle: AppText.label.copyWith(color: AppColors.primary, fontWeight: FontWeight.w500),
+        floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+          (s) => AppText.label.copyWith(fontSize: 13, color: s.contains(WidgetState.error) ? AppColors.danger : (s.contains(WidgetState.focused) ? AppColors.primary : AppColors.textSecondary)),
+        ),
         border: _outline(AppColors.border),
         enabledBorder: _outline(AppColors.border),
         focusedBorder: _outline(AppColors.primary, 1.6),

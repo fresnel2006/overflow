@@ -68,7 +68,7 @@
   "authOtpResend": "Renvoyer le SMS",
   "authOtpResent": "Un nouveau code a été envoyé.",
   "authOtpDemoHint": "Mode démonstration : saisissez n'importe quel code à 6 chiffres.",
-  "authLoginDemoHint": "Mode démonstration : compte de test au 07 00 00 00 00.",
+  "authLoginDemoHint": "Mode démonstration : compte de test au 07 00 00 00 00.",
   "authErrorInvalidPhone": "Numéro invalide. Saisissez les 10 chiffres de votre numéro.",
   "authErrorInvalidCode": "Code incorrect. Vérifiez le SMS et réessayez.",
   "authErrorExpiredCode": "Ce code a expiré. Demandez un nouveau SMS.",
@@ -154,7 +154,7 @@
   "stationView3d": "Voir en 3D",
   "stationSeeOnMap": "Voir sur la carte",
   "stationNoHistory": "Pas encore d'historique pour cette station.",
-  "mapSearchHint": "Rechercher une zone",
+  "mapSearchHint": "Rechercher une zone ou une adresse",
   "mapLegend": "Légende",
   "mapLastUpdate": "Dernière mise à jour {time}",
   "@mapLastUpdate": {
@@ -444,6 +444,63 @@
       }
     }
   },
-  "twinComingSoonTitle": "Bientôt disponible",
-  "twinComingSoonMessage": "Le jumeau numérique 3D est en cours de préparation. Il arrivera dans une prochaine version."
+  "twinComingSoonMessage": "Le jumeau numérique 3D est en cours de préparation. Il arrivera dans une prochaine version.",
+  "welcomePhotoLabel": "Le Plateau, Abidjan, vu de la lagune",
+  "commonComingSoon": "Bientôt disponible",
+  "homeQuickSafeRoute": "Trajet sûr",
+  "homeQuickShelters": "Lieux sûrs",
+  "homeQuickFamily": "Mes proches",
+  "homeQuickKit": "Mon kit",
+  "homeAboveDanger": "{cm} cm au-dessus du seuil de danger",
+  "@homeAboveDanger": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "homeStationTrend": "{station}, {trend}",
+  "@homeStationTrend": {
+    "placeholders": {
+      "station": {
+        "type": "String"
+      },
+      "trend": {
+        "type": "String"
+      }
+    }
+  },
+  "homeThresholdVigilance": "Vigilance {cm} cm",
+  "@homeThresholdVigilance": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "homeThresholdDanger": "Danger {cm} cm",
+  "@homeThresholdDanger": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "homeSendSos": "Envoyer un SOS avec ma position",
+  "homeCallFirefighters": "Appelez les sapeurs-pompiers",
+  "homeListenGuidance": "Écouter les consignes",
+  "routeSafeTitle": "Trajet sûr",
+  "sheltersTitle": "Lieux sûrs",
+  "familyTitle": "Mes proches",
+  "kitTitle": "Mon kit d'urgence",
+  "guideTitle": "Consignes de sécurité",
+  "floodedStreetsTitle": "Rues inondées",
+  "checkAddressTitle": "Vérifier une adresse",
+  "myTripsTitle": "Mes trajets",
+  "afterFloodTitle": "Après l'inondation",
+  "communityTitle": "Agir dans mon quartier",
+  "simpleModeTitle": "Mode simple",
+  "mapLegendMedium": "Moyen",
+  "mapLegendLow": "Faible",
+  "mapAvoidZone": "Trajet qui évite cette zone"
 }

@@ -41,19 +41,31 @@ class _ZoneScreenState extends ConsumerState<ZoneScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final current = ref.watch(currentUserProvider)?.commune;
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PageHeader(title: l.profileZone, fallback: Routes.profile),
-          Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 14), child: Text(l.authZoneSubtitle, style: AppText.bodyMuted)),
-          Expanded(child: CommunePicker(selected: _selected, onSelected: (c) => setState(() => _selected = c.name))),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-            child: PrimaryButton(label: l.commonSave, loading: _saving, onPressed: _selected == null || _selected == current ? null : _save),
-          ),
-        ],
+    return SkyBackground(
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: CommunePicker(
+                selected: _selected,
+                onSelected: (c) => setState(() => _selected = c.name),
+                header: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    PageHeader(title: l.profileZone, fallback: Routes.profile),
+                    Padding(padding: const EdgeInsets.fromLTRB(20, 0, 20, 14), child: Text(l.authZoneSubtitle, style: AppText.bodyMuted)),
+                  ],
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+              child: PrimaryButton(label: l.commonSave, loading: _saving, onPressed: _selected == null || _selected == current ? null : _save),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -205,7 +205,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get authLoginDemoHint =>
-      'Mode démonstration : compte de test au 07 00 00 00 00.';
+      'Mode démonstration : compte de test au 07 00 00 00 00.';
 
   @override
   String get authErrorInvalidPhone =>
@@ -400,7 +400,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stationNoHistory => 'Pas encore d\'historique pour cette station.';
 
   @override
-  String get mapSearchHint => 'Rechercher une zone';
+  String get mapSearchHint => 'Rechercher une zone ou une adresse';
 
   @override
   String get mapLegend => 'Légende';
@@ -1017,9 +1017,95 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get twinComingSoonTitle => 'Bientôt disponible';
-
-  @override
   String get twinComingSoonMessage =>
       'Le jumeau numérique 3D est en cours de préparation. Il arrivera dans une prochaine version.';
+
+  @override
+  String get welcomePhotoLabel => 'Le Plateau, Abidjan, vu de la lagune';
+
+  @override
+  String get commonComingSoon => 'Bientôt disponible';
+
+  @override
+  String get homeQuickSafeRoute => 'Trajet sûr';
+
+  @override
+  String get homeQuickShelters => 'Lieux sûrs';
+
+  @override
+  String get homeQuickFamily => 'Mes proches';
+
+  @override
+  String get homeQuickKit => 'Mon kit';
+
+  @override
+  String homeAboveDanger(int cm) {
+    return '$cm cm au-dessus du seuil de danger';
+  }
+
+  @override
+  String homeStationTrend(String station, String trend) {
+    return '$station, $trend';
+  }
+
+  @override
+  String homeThresholdVigilance(int cm) {
+    return 'Vigilance $cm cm';
+  }
+
+  @override
+  String homeThresholdDanger(int cm) {
+    return 'Danger $cm cm';
+  }
+
+  @override
+  String get homeSendSos => 'Envoyer un SOS avec ma position';
+
+  @override
+  String get homeCallFirefighters => 'Appelez les sapeurs-pompiers';
+
+  @override
+  String get homeListenGuidance => 'Écouter les consignes';
+
+  @override
+  String get routeSafeTitle => 'Trajet sûr';
+
+  @override
+  String get sheltersTitle => 'Lieux sûrs';
+
+  @override
+  String get familyTitle => 'Mes proches';
+
+  @override
+  String get kitTitle => 'Mon kit d\'urgence';
+
+  @override
+  String get guideTitle => 'Consignes de sécurité';
+
+  @override
+  String get floodedStreetsTitle => 'Rues inondées';
+
+  @override
+  String get checkAddressTitle => 'Vérifier une adresse';
+
+  @override
+  String get myTripsTitle => 'Mes trajets';
+
+  @override
+  String get afterFloodTitle => 'Après l\'inondation';
+
+  @override
+  String get communityTitle => 'Agir dans mon quartier';
+
+  @override
+  String get simpleModeTitle => 'Mode simple';
+
+  @override
+  String get mapLegendMedium => 'Moyen';
+
+  @override
+  String get mapLegendLow => 'Faible';
+
+  @override
+  String get mapAvoidZone => 'Trajet qui évite cette zone';
 }

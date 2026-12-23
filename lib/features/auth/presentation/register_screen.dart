@@ -101,12 +101,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     return AuthScaffold(
       title: l.authRegisterTitle,
       subtitle: Text(l.authRegisterSubtitle),
-      showBanner: false,
       card: AutofillGroup(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 6),
             IconTextField(
               controller: _name,
               label: l.authFullNameLabel,
@@ -118,17 +116,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
             ),
             const SizedBox(height: 18),
             PhoneField(controller: _phone, errorText: _phoneError, onSubmitted: (_) => _sendCode()),
-            const SizedBox(height: 18),
-            PrimaryButton(label: l.authSendCode, color: AppColors.brand, loading: _sending, onPressed: _google ? null : _sendCode),
-            const OrDivider(),
-            OutlinePillButton(label: l.authContinueGoogle, leading: const GoogleLogo(), loading: _google, onPressed: _sending ? null : _continueWithGoogle),
-            const SizedBox(height: 14),
+            const SizedBox(height: 16),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
-                  width: 28,
-                  height: 28,
+                  width: 26,
+                  height: 26,
                   child: Checkbox(value: _accepted, onChanged: (v) => setState(() => _accepted = v ?? false)),
                 ),
                 const SizedBox(width: 8),
@@ -137,7 +131,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     padding: const EdgeInsets.only(top: 4),
                     child: Text.rich(
                       TextSpan(
-                        style: AppText.caption.copyWith(fontSize: 12),
+                        style: AppText.caption.copyWith(fontSize: 13),
                         children: [
                           TextSpan(text: l.authAcceptPrefix),
                           TextSpan(text: l.authTerms, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600), recognizer: _termsTap),
@@ -151,6 +145,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
               ],
             ),
+            const SizedBox(height: 16),
+            PrimaryButton(label: l.authSendCode, color: AppColors.brand, loading: _sending, onPressed: _google ? null : _sendCode),
+            const OrDivider(),
+            OutlinePillButton(label: l.authContinueGoogle, foreground: AppColors.textPrimary, leading: const GoogleLogo(), loading: _google, onPressed: _sending ? null : _continueWithGoogle),
             FormErrorText(_error),
           ],
         ),

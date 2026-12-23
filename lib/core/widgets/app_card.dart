@@ -66,7 +66,7 @@ class SectionTitle extends StatelessWidget {
     padding: padding,
     child: Row(
       children: [
-        Expanded(child: Text(text, style: AppText.h3.copyWith(fontSize: 19))),
+        Expanded(child: Text(text, style: AppText.h3)),
         ?trailing,
       ],
     ),

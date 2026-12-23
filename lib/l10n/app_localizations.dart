@@ -463,7 +463,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLoginDemoHint.
   ///
   /// In fr, this message translates to:
-  /// **'Mode démonstration : compte de test au 07 00 00 00 00.'**
+  /// **'Mode démonstration : compte de test au 07 00 00 00 00.'**
   String get authLoginDemoHint;
 
   /// No description provided for @authErrorInvalidPhone.
@@ -811,7 +811,7 @@ abstract class AppLocalizations {
   /// No description provided for @mapSearchHint.
   ///
   /// In fr, this message translates to:
-  /// **'Rechercher une zone'**
+  /// **'Rechercher une zone ou une adresse'**
   String get mapSearchHint;
 
   /// No description provided for @mapLegend.
@@ -1925,17 +1925,173 @@ abstract class AppLocalizations {
     String updated,
   );
 
-  /// No description provided for @twinComingSoonTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Bientôt disponible'**
-  String get twinComingSoonTitle;
-
   /// No description provided for @twinComingSoonMessage.
   ///
   /// In fr, this message translates to:
   /// **'Le jumeau numérique 3D est en cours de préparation. Il arrivera dans une prochaine version.'**
   String get twinComingSoonMessage;
+
+  /// No description provided for @welcomePhotoLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le Plateau, Abidjan, vu de la lagune'**
+  String get welcomePhotoLabel;
+
+  /// No description provided for @commonComingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible'**
+  String get commonComingSoon;
+
+  /// No description provided for @homeQuickSafeRoute.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajet sûr'**
+  String get homeQuickSafeRoute;
+
+  /// No description provided for @homeQuickShelters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieux sûrs'**
+  String get homeQuickShelters;
+
+  /// No description provided for @homeQuickFamily.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes proches'**
+  String get homeQuickFamily;
+
+  /// No description provided for @homeQuickKit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon kit'**
+  String get homeQuickKit;
+
+  /// No description provided for @homeAboveDanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'{cm} cm au-dessus du seuil de danger'**
+  String homeAboveDanger(int cm);
+
+  /// No description provided for @homeStationTrend.
+  ///
+  /// In fr, this message translates to:
+  /// **'{station}, {trend}'**
+  String homeStationTrend(String station, String trend);
+
+  /// No description provided for @homeThresholdVigilance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vigilance {cm} cm'**
+  String homeThresholdVigilance(int cm);
+
+  /// No description provided for @homeThresholdDanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Danger {cm} cm'**
+  String homeThresholdDanger(int cm);
+
+  /// No description provided for @homeSendSos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer un SOS avec ma position'**
+  String get homeSendSos;
+
+  /// No description provided for @homeCallFirefighters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appelez les sapeurs-pompiers'**
+  String get homeCallFirefighters;
+
+  /// No description provided for @homeListenGuidance.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter les consignes'**
+  String get homeListenGuidance;
+
+  /// No description provided for @routeSafeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajet sûr'**
+  String get routeSafeTitle;
+
+  /// No description provided for @sheltersTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieux sûrs'**
+  String get sheltersTitle;
+
+  /// No description provided for @familyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes proches'**
+  String get familyTitle;
+
+  /// No description provided for @kitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mon kit d\'urgence'**
+  String get kitTitle;
+
+  /// No description provided for @guideTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consignes de sécurité'**
+  String get guideTitle;
+
+  /// No description provided for @floodedStreetsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rues inondées'**
+  String get floodedStreetsTitle;
+
+  /// No description provided for @checkAddressTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier une adresse'**
+  String get checkAddressTitle;
+
+  /// No description provided for @myTripsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes trajets'**
+  String get myTripsTitle;
+
+  /// No description provided for @afterFloodTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Après l\'inondation'**
+  String get afterFloodTitle;
+
+  /// No description provided for @communityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agir dans mon quartier'**
+  String get communityTitle;
+
+  /// No description provided for @simpleModeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mode simple'**
+  String get simpleModeTitle;
+
+  /// No description provided for @mapLegendMedium.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moyen'**
+  String get mapLegendMedium;
+
+  /// No description provided for @mapLegendLow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faible'**
+  String get mapLegendLow;
+
+  /// No description provided for @mapAvoidZone.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajet qui évite cette zone'**
+  String get mapAvoidZone;
 }
 
 class _AppLocalizationsDelegate

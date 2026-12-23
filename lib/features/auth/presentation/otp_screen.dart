@@ -77,8 +77,9 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
     } on AppException catch (e) {
       if (!mounted) return;
       HapticFeedback.mediumImpact();
-      setState(() => _error = describeError(l, e).message);
+      // Vider d'abord : l'ecouteur du champ efface l'erreur a chaque changement.
       _code.clear();
+      setState(() => _error = describeError(l, e).message);
       _focus.requestFocus();
     } finally {
       if (mounted) setState(() => _verifying = false);
@@ -112,44 +113,49 @@ class _OtpScreenState extends ConsumerState<OtpScreen> {
         TextSpan(
           children: [
             TextSpan(text: l.authOtpSubtitle),
-            TextSpan(text: '${Fmt.phone(_verification.phone)}.', style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+            TextSpan(
+              text: '${Fmt.phone(_verification.phone)}.',
+              style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+            ),
           ],
         ),
       ),
       card: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(l.authOtpCodeLabel, style: AppText.title.copyWith(fontSize: 13.5, fontWeight: FontWeight.w500)),
-          const SizedBox(height: 12),
+          Text(l.authOtpCodeLabel, style: AppText.title),
+          const SizedBox(height: 6),
           _OtpBoxes(controller: _code, focusNode: _focus, hasError: _error != null),
-          const SizedBox(height: 10),
+          const SizedBox(height: 14),
           Text(l.authOtpValidity, style: AppText.caption),
           FormErrorText(_error),
-          const SizedBox(height: 18),
+          const SizedBox(height: 20),
           PrimaryButton(label: l.authOtpVerify, color: AppColors.brand, loading: _verifying, onPressed: _verify),
-          const SizedBox(height: 12),
-          Center(
-            child: TextButton(onPressed: () => context.pop(), child: Text(l.authOtpChangeNumber, style: AppText.link)),
-          ),
-          const SizedBox(height: 12),
-          Text(l.authOtpNotReceived, textAlign: TextAlign.center, style: AppText.bodyMuted.copyWith(fontSize: 12.5)),
-          const SizedBox(height: 4),
+          const SizedBox(height: 18),
           Center(
             child: _remaining > 0
                 ? Text.rich(
+                    textAlign: TextAlign.center,
                     TextSpan(
-                      style: AppText.bodyMuted.copyWith(fontSize: 12.5, color: AppColors.textPrimary),
+                      style: AppText.body.copyWith(fontSize: 14),
                       children: [
                         TextSpan(text: l.authOtpResendIn),
-                        TextSpan(text: '$mm:$ss', style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600, fontFeatures: [FontFeature.tabularFigures()])),
+                        TextSpan(
+                          text: '$mm:$ss',
+                          style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700, fontFeatures: [FontFeature.tabularFigures()]),
+                        ),
                       ],
                     ),
                   )
                 : _resending
                 ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : TextButton(onPressed: _resend, child: Text(l.authOtpResend, style: AppText.link)),
+                : TextLinkButton(label: l.authOtpResend, onPressed: _resend, fontSize: 14),
           ),
-          if (demo) ...[const SizedBox(height: 10), Text(l.authOtpDemoHint, textAlign: TextAlign.center, style: AppText.caption)],
+          const SizedBox(height: 4),
+          Center(
+            child: TextLinkButton(label: l.authOtpChangeNumber, onPressed: () => context.pop(), fontSize: 14),
+          ),
+          if (demo) ...[const SizedBox(height: 8), Text(l.authOtpDemoHint, textAlign: TextAlign.center, style: AppText.caption)],
         ],
       ),
     );
@@ -168,7 +174,34 @@ class _OtpBoxes extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        // Champ reel, invisible mais focalisable.
+        ListenableBuilder(
+          listenable: Listenable.merge([controller, focusNode]),
+          builder: (context, _) {
+            final text = controller.text;
+            final current = text.length.clamp(0, 5);
+            return Row(
+              children: [
+                for (var i = 0; i < 6; i++) ...[
+                  if (i > 0) const SizedBox(width: 10),
+                  Expanded(
+                    child: _Digit(
+                      digit: i < text.length ? text[i] : null,
+                      cursor: focusNode.hasFocus && i == current && i >= text.length,
+                      line: hasError
+                          ? AppColors.danger
+                          : i < text.length
+                          ? AppColors.textPrimary
+                          : (focusNode.hasFocus && i == current)
+                          ? AppColors.primary
+                          : AppColors.border,
+                    ),
+                  ),
+                ],
+              ],
+            );
+          },
+        ),
+        // Champ reel, invisible, pose au-dessus des cases : il recoit le toucher et rouvre le clavier.
         Positioned.fill(
           child: Opacity(
             opacity: 0,
@@ -184,45 +217,34 @@ class _OtpBoxes extends StatelessWidget {
             ),
           ),
         ),
-        GestureDetector(
-          onTap: focusNode.requestFocus,
-          child: ListenableBuilder(
-            listenable: Listenable.merge([controller, focusNode]),
-            builder: (context, _) {
-              final text = controller.text;
-              return Row(
-                children: [
-                  for (var i = 0; i < 6; i++) ...[
-                    if (i > 0) const SizedBox(width: 8),
-                    Expanded(
-                      child: AspectRatio(
-                        aspectRatio: 0.82,
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 150),
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: AppColors.surface,
-                            borderRadius: BorderRadius.circular(AppRadius.sm),
-                            border: Border.all(
-                              color: hasError
-                                  ? AppColors.danger
-                                  : (focusNode.hasFocus && i == text.length.clamp(0, 5))
-                                  ? AppColors.primary
-                                  : AppColors.border,
-                              width: (focusNode.hasFocus && i == text.length.clamp(0, 5)) ? 1.8 : 1,
-                            ),
-                          ),
-                          child: Text(i < text.length ? text[i] : '', style: AppText.h2.copyWith(fontSize: 22)),
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              );
-            },
-          ),
-        ),
       ],
     );
   }
+}
+
+/// Un chiffre pose sur un trait de 3 : fonce si rempli, bleu avec un curseur pour la case en cours.
+class _Digit extends StatelessWidget {
+  const _Digit({required this.digit, required this.cursor, required this.line});
+
+  final String? digit;
+  final bool cursor;
+  final Color line;
+
+  @override
+  Widget build(BuildContext context) => AnimatedContainer(
+    duration: const Duration(milliseconds: 150),
+    height: 60,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      border: Border(bottom: BorderSide(color: line, width: 3)),
+    ),
+    child: digit != null
+        ? FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(digit!, style: AppText.display.copyWith(fontSize: 32, height: 1)),
+          )
+        : cursor
+        ? Container(width: 2, height: 32, color: AppColors.primary)
+        : null,
+  );
 }
