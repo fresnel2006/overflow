@@ -902,22 +902,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get twinTitle => 'Jumeau numérique 3D';
 
   @override
-  String get twinLive => 'Temps réel';
-
-  @override
-  String get twinScenarios => 'Simulations';
-
-  @override
-  String get twinLiveLabel => 'Mesure capteur';
-
-  @override
-  String get twinNoSensor =>
-      'Aucun capteur relié à ce site : affichage des simulations.';
-
-  @override
-  String get twinNoSites => 'Aucun site 3D disponible.';
-
-  @override
   String get notifChannelName => 'Alertes inondation';
 
   @override
@@ -1031,4 +1015,11 @@ class AppLocalizationsFr extends AppLocalizations {
   ) {
     return '$overline. $title. Niveau de l\'eau : $level centimètres. $threshold. $place. $updated.';
   }
+
+  @override
+  String get twinComingSoonTitle => 'Bientôt disponible';
+
+  @override
+  String get twinComingSoonMessage =>
+      'Le jumeau numérique 3D est en cours de préparation. Il arrivera dans une prochaine version.';
 }

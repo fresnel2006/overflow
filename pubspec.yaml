@@ -85,8 +85,6 @@ flutter:
     - assets/images/
     - assets/images/design/
     - assets/config/
-    - assets/viewer/
-    - assets/data/
 
   fonts:
     - family: Poppins

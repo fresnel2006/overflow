@@ -1744,36 +1744,6 @@ abstract class AppLocalizations {
   /// **'Jumeau numérique 3D'**
   String get twinTitle;
 
-  /// No description provided for @twinLive.
-  ///
-  /// In fr, this message translates to:
-  /// **'Temps réel'**
-  String get twinLive;
-
-  /// No description provided for @twinScenarios.
-  ///
-  /// In fr, this message translates to:
-  /// **'Simulations'**
-  String get twinScenarios;
-
-  /// No description provided for @twinLiveLabel.
-  ///
-  /// In fr, this message translates to:
-  /// **'Mesure capteur'**
-  String get twinLiveLabel;
-
-  /// No description provided for @twinNoSensor.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun capteur relié à ce site : affichage des simulations.'**
-  String get twinNoSensor;
-
-  /// No description provided for @twinNoSites.
-  ///
-  /// In fr, this message translates to:
-  /// **'Aucun site 3D disponible.'**
-  String get twinNoSites;
-
   /// No description provided for @notifChannelName.
   ///
   /// In fr, this message translates to:
@@ -1954,6 +1924,18 @@ abstract class AppLocalizations {
     String place,
     String updated,
   );
+
+  /// No description provided for @twinComingSoonTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt disponible'**
+  String get twinComingSoonTitle;
+
+  /// No description provided for @twinComingSoonMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le jumeau numérique 3D est en cours de préparation. Il arrivera dans une prochaine version.'**
+  String get twinComingSoonMessage;
 }
 
 class _AppLocalizationsDelegate

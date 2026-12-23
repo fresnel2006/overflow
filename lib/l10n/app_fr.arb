@@ -345,11 +345,6 @@
   "assistantDisclaimer": "Les conseils de l'assistant ne remplacent pas les consignes des autorités.",
   "assistantSend": "Envoyer",
   "twinTitle": "Jumeau numérique 3D",
-  "twinLive": "Temps réel",
-  "twinScenarios": "Simulations",
-  "twinLiveLabel": "Mesure capteur",
-  "twinNoSensor": "Aucun capteur relié à ce site : affichage des simulations.",
-  "twinNoSites": "Aucun site 3D disponible.",
   "notifChannelName": "Alertes inondation",
   "notifChannelDesc": "Alertes de niveau d'eau de votre zone",
   "emergencySos": "SOS",
@@ -448,5 +443,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "twinComingSoonTitle": "Bientôt disponible",
+  "twinComingSoonMessage": "Le jumeau numérique 3D est en cours de préparation. Il arrivera dans une prochaine version."
 }
