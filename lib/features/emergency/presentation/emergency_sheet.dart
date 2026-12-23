@@ -290,14 +290,31 @@ class SosButton extends ConsumerWidget {
       scale: show ? 1 : 0,
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOutBack,
-      child: FloatingActionButton.extended(
-        heroTag: 'sos',
-        onPressed: show ? () => showEmergencySheet(context) : null,
-        backgroundColor: AppColors.danger,
-        foregroundColor: Colors.white,
-        elevation: 6,
-        icon: const Icon(LucideIcons.siren, size: 20),
-        label: Text(context.l10n.emergencySos, style: AppText.button.copyWith(color: Colors.white, letterSpacing: 1)),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(22),
+          gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: AppColors.dangerButton),
+          boxShadow: AppShadows.button(AppColors.dangerButton.last),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          borderRadius: BorderRadius.circular(22),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: show ? () => showEmergencySheet(context) : null,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(LucideIcons.siren, size: 22, color: Colors.white),
+                  const SizedBox(width: 10),
+                  Text(context.l10n.emergencySos, style: AppText.button.copyWith(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: 1)),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

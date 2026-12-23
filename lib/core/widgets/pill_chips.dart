@@ -5,7 +5,7 @@ import '../theme/app_theme.dart';
 
 /// Rangee de filtres en pilules (Tous, Ma zone, Inondations, Conseils).
 class PillChips<T> extends StatelessWidget {
-  const PillChips({super.key, required this.items, required this.selected, required this.onSelected, this.padding = const EdgeInsets.symmetric(horizontal: 20), this.scrollable = true});
+  const PillChips({super.key, required this.items, required this.selected, required this.onSelected, this.padding = const EdgeInsets.fromLTRB(20, 2, 20, 6), this.scrollable = true});
 
   final List<(T, String)> items;
   final T selected;
@@ -18,14 +18,17 @@ class PillChips<T> extends StatelessWidget {
     final chips = [
       for (final (value, label) in items)
         Padding(
-          padding: const EdgeInsets.only(right: 8),
+          padding: const EdgeInsets.only(right: 7),
           child: _Chip(label: label, active: value == selected, onTap: () => onSelected(value)),
         ),
     ];
     if (!scrollable) return Padding(padding: padding, child: Wrap(runSpacing: 8, children: chips));
-    return SizedBox(
-      height: 38,
-      child: ListView(scrollDirection: Axis.horizontal, padding: padding, children: chips),
+    // Assez haut pour l'ombre des pilules et une police agrandie.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: padding,
+      clipBehavior: Clip.none,
+      child: Row(children: chips),
     );
   }
 }
@@ -40,17 +43,31 @@ class _Chip extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     selected: active,
     button: true,
-    child: Material(
-      color: active ? AppColors.primary : AppColors.surface,
-      shape: StadiumBorder(side: BorderSide(color: active ? AppColors.primary : AppColors.border)),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          child: Text(
-            label,
-            style: AppText.label.copyWith(color: active ? Colors.white : AppColors.textPrimary, fontWeight: active ? FontWeight.w600 : FontWeight.w500),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(42),
+        color: active ? null : AppColors.surface,
+        gradient: active ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: AppColors.primaryButton) : null,
+        boxShadow: AppShadows.soft,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 42),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  label,
+                  style: AppText.label.copyWith(fontSize: 13.5, color: active ? Colors.white : AppColors.textPrimary, fontWeight: active ? FontWeight.w600 : FontWeight.w500),
+                ),
+              ),
+            ),
           ),
         ),
       ),

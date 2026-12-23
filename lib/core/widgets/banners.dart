@@ -6,31 +6,26 @@ import '../l10n/l10n.dart';
 import '../network/connectivity_provider.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
+import 'water_waves.dart';
 
-/// Bandeau bleu clair "Ensemble, anticipons les inondations." en bas des ecrans d'authentification.
+/// Vagues bleu nuit collees en bas des ecrans d'authentification, avec "Ensemble, anticipons les inondations."
 class AuthInfoBanner extends StatelessWidget {
   const AuthInfoBanner({super.key});
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-      decoration: BoxDecoration(color: AppColors.brandSoft, borderRadius: BorderRadius.circular(AppRadius.md)),
-      child: Row(
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    return WaterWaves(
+      height: 132 + bottom,
+      padding: EdgeInsets.fromLTRB(20, 40, 20, 26 + bottom),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(LucideIcons.shieldCheck, color: AppColors.primary, size: 22),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l.authBannerTitle, style: AppText.label.copyWith(color: AppColors.primary, fontWeight: FontWeight.w600)),
-                const SizedBox(height: 2),
-                Text(l.authBannerSubtitle, style: AppText.caption),
-              ],
-            ),
-          ),
+          Text(l.authBannerTitle, maxLines: 2, style: AppText.title.copyWith(fontSize: 15.5, color: Colors.white)),
+          const SizedBox(height: 3),
+          Text(l.authBannerSubtitle, maxLines: 1, style: AppText.caption.copyWith(color: AppColors.waterCrest)),
         ],
       ),
     );

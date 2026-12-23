@@ -37,8 +37,8 @@ class BrandWordmark extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       OverflowLogo(size: logoSize),
-      const SizedBox(width: 6),
-      Text(text ?? context.l10n.appName, style: AppText.h2.copyWith(fontSize: fontSize, fontWeight: FontWeight.w700, color: color)),
+      const SizedBox(width: 5),
+      Flexible(child: Text(text ?? context.l10n.appName, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.h2.copyWith(fontSize: fontSize, fontWeight: FontWeight.w700, color: color, letterSpacing: -0.3))),
     ],
   );
 }
@@ -54,7 +54,7 @@ void goBack(BuildContext context, {String fallback = '/home'}) {
 
 /// En-tete "<- Titre" des pages secondaires (Sensibilisation, Meteo, Signaler un probleme...).
 class PageHeader extends StatelessWidget {
-  const PageHeader({super.key, required this.title, this.onBack, this.showBack = true, this.trailing, this.fallback = '/home'});
+  const PageHeader({super.key, required this.title, this.onBack, this.showBack = true, this.trailing, this.fallback = '/home', this.subtitle, this.backIcon = LucideIcons.arrowLeft});
 
   final String title;
   final VoidCallback? onBack;
@@ -62,29 +62,81 @@ class PageHeader extends StatelessWidget {
   final Widget? trailing;
   final String fallback;
 
+  /// Ligne sous le titre (lieu d'une station, mode hors ligne de l'assistant).
+  final Widget? subtitle;
+  final IconData backIcon;
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: EdgeInsets.fromLTRB(showBack ? 8 : 20, 22, 12, 14),
-    child: Row(
-      children: [
-        if (showBack)
-          IconButton(
-            tooltip: context.l10n.commonBack,
-            onPressed: onBack ?? () => goBack(context, fallback: fallback),
-            icon: const Icon(LucideIcons.arrowLeft, size: 22, color: AppColors.textPrimary),
+  Widget build(BuildContext context) {
+    final size = title.length >= 24 ? 20.0 : 22.0;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(showBack ? 12 : 20, 24, 12, 14),
+      child: Row(
+        crossAxisAlignment: subtitle == null ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+        children: [
+          if (showBack) CircleIconButton(icon: backIcon, tooltip: context.l10n.commonBack, onPressed: onBack ?? () => goBack(context, fallback: fallback)),
+          Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(left: showBack ? 14 : 0, top: subtitle == null ? 0 : 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(title, style: AppText.h2.copyWith(fontSize: size, height: 1.25)),
+                  if (subtitle != null) ...[const SizedBox(height: 4), subtitle!],
+                ],
+              ),
+            ),
           ),
-        if (showBack) const SizedBox(width: 2),
-        Expanded(child: Text(title, style: AppText.h2, overflow: TextOverflow.ellipsis)),
-        ?trailing,
-      ],
+          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+        ],
+      ),
+    );
+  }
+}
+
+/// Haut des pages claires : un ciel bleu tres pale qui se fond dans le fond de page.
+/// A placer en premier enfant d'un [Stack] qui couvre la page.
+class PageSky extends StatelessWidget {
+  const PageSky({super.key, this.height = 300});
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Positioned(
+    left: 0,
+    right: 0,
+    top: 0,
+    height: height + MediaQuery.paddingOf(context).top,
+    child: const IgnorePointer(
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [AppColors.pageSky, Color(0x00DCEBFC)]),
+        ),
+      ),
     ),
+  );
+}
+
+/// Page claire avec son ciel : [child] est pose par-dessus le degrade.
+class SkyBackground extends StatelessWidget {
+  const SkyBackground({super.key, required this.child, this.height = 300});
+  final Widget child;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    children: [
+      PageSky(height: height),
+      Positioned.fill(child: child),
+    ],
   );
 }
 
 /// En-tete des ecrans d'authentification : bouton retour rond + logo centre.
 class AuthHeader extends StatelessWidget {
-  const AuthHeader({super.key, this.onBack});
+  const AuthHeader({super.key, this.onBack, this.showBack = true});
   final VoidCallback? onBack;
+  final bool showBack;
 
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -92,11 +144,12 @@ class AuthHeader extends StatelessWidget {
     child: Stack(
       alignment: Alignment.center,
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: CircleIconButton(icon: LucideIcons.arrowLeft, tooltip: context.l10n.commonBack, size: 38, onPressed: onBack ?? () => goBack(context, fallback: '/welcome')),
-        ),
-        const BrandWordmark(),
+        if (showBack)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: CircleIconButton(icon: LucideIcons.arrowLeft, tooltip: context.l10n.commonBack, size: 46, onPressed: onBack ?? () => goBack(context, fallback: '/welcome')),
+          ),
+        Align(alignment: showBack ? Alignment.center : Alignment.centerLeft, child: const BrandWordmark(logoSize: 32, fontSize: 19)),
       ],
     ),
   );

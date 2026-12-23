@@ -29,9 +29,12 @@ class AppCard extends StatelessWidget {
   }
 }
 
-/// Carree arrondie coloree contenant une icone (listes d'alertes, conseils, menu).
+/// Carre arrondi ou cercle colore contenant une icone (listes d'alertes, conseils, menu).
 class IconTile extends StatelessWidget {
-  const IconTile({super.key, required this.icon, required this.color, required this.background, this.size = 44, this.radius = 12, this.iconSize});
+  const IconTile({super.key, required this.icon, required this.color, required this.background, this.size = 46, this.radius = 15, this.iconSize, this.circle = false});
+
+  /// Cercle : listes d'alertes, du profil et des parametres.
+  const IconTile.circle({super.key, required this.icon, required this.color, required this.background, this.size = 50, this.iconSize}) : radius = 0, circle = true;
 
   final IconData icon;
   final Color color;
@@ -39,19 +42,20 @@ class IconTile extends StatelessWidget {
   final double size;
   final double radius;
   final double? iconSize;
+  final bool circle;
 
   @override
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
-    decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(radius)),
-    child: Icon(icon, color: color, size: iconSize ?? size * 0.48),
+    decoration: BoxDecoration(color: background, shape: circle ? BoxShape.circle : BoxShape.rectangle, borderRadius: circle ? null : BorderRadius.circular(radius)),
+    child: Icon(icon, color: color, size: iconSize ?? size * 0.46),
   );
 }
 
 /// Titre de section ("Niveau d'eau en temps reel", "Statut de ma zone").
 class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.trailing, this.padding = const EdgeInsets.fromLTRB(0, 22, 0, 12)});
+  const SectionTitle(this.text, {super.key, this.trailing, this.padding = const EdgeInsets.fromLTRB(0, 26, 0, 14)});
 
   final String text;
   final Widget? trailing;
@@ -62,9 +66,31 @@ class SectionTitle extends StatelessWidget {
     padding: padding,
     child: Row(
       children: [
-        Expanded(child: Text(text, style: AppText.h3)),
+        Expanded(child: Text(text, style: AppText.h3.copyWith(fontSize: 19))),
         ?trailing,
       ],
     ),
   );
+}
+
+/// Petit titre gris au-dessus d'un groupe ("20 decembre", "En danger").
+class GroupLabel extends StatelessWidget {
+  const GroupLabel(this.text, {super.key, this.padding = const EdgeInsets.fromLTRB(4, 20, 4, 9)});
+  final String text;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: padding,
+    child: Text(text, style: AppText.label.copyWith(fontSize: 13.5, fontWeight: FontWeight.w600)),
+  );
+}
+
+/// Separateur fin entre deux lignes d'une carte.
+class CardDivider extends StatelessWidget {
+  const CardDivider({super.key, this.indent = 16});
+  final double indent;
+
+  @override
+  Widget build(BuildContext context) => Container(height: 1, margin: EdgeInsets.symmetric(horizontal: indent), color: AppColors.divider);
 }

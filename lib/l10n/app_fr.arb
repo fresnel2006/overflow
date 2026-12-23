@@ -46,7 +46,7 @@
   "authNoAccount": "Pas encore de compte ?",
   "authCreateAccount": "Créer un compte",
   "authBannerTitle": "Ensemble, anticipons les inondations.",
-  "authBannerSubtitle": "Abidjan · Protéger · Agir",
+  "authBannerSubtitle": "Abidjan - Protéger - Agir",
   "authRegisterTitle": "Créer un compte",
   "authRegisterSubtitle": "Rejoignez OverFlow pour être informé et mieux protéger votre quartier.",
   "authFullNameLabel": "Nom complet",
@@ -394,10 +394,12 @@
   "emergencySmsNear": "Je suis vers : {address}.",
   "@emergencySmsNear": {
     "placeholders": {
-      "address": {"type": "String"}
+      "address": {
+        "type": "String"
+      }
     }
   },
-  "emergencyCallError":"Impossible d'ouvrir le téléphone. Composez le {number}.",
+  "emergencyCallError": "Impossible d'ouvrir le téléphone. Composez le {number}.",
   "@emergencyCallError": {
     "placeholders": {
       "number": {
@@ -418,8 +420,33 @@
   "mapAccuracy": "précision ± {meters} m",
   "@mapAccuracy": {
     "placeholders": {
-      "meters": {"type": "int"}
+      "meters": {
+        "type": "int"
+      }
     }
   },
-  "mapEmergency": "Urgence"
+  "mapEmergency": "Urgence",
+  "levelCardSemantics": "{overline}. {title}. Niveau de l'eau : {level} centimètres. {threshold}. {place}. {updated}.",
+  "@levelCardSemantics": {
+    "placeholders": {
+      "overline": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "level": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "updated": {
+        "type": "String"
+      }
+    }
+  }
 }

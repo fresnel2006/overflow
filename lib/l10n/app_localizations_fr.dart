@@ -135,7 +135,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get authBannerTitle => 'Ensemble, anticipons les inondations.';
 
   @override
-  String get authBannerSubtitle => 'Abidjan · Protéger · Agir';
+  String get authBannerSubtitle => 'Abidjan - Protéger - Agir';
 
   @override
   String get authRegisterTitle => 'Créer un compte';
@@ -1019,4 +1019,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mapEmergency => 'Urgence';
+
+  @override
+  String levelCardSemantics(
+    String overline,
+    String title,
+    int level,
+    String threshold,
+    String place,
+    String updated,
+  ) {
+    return '$overline. $title. Niveau de l\'eau : $level centimètres. $threshold. $place. $updated.';
+  }
 }

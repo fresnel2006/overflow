@@ -5,15 +5,25 @@ import 'app_colors.dart';
 
 abstract final class AppRadius {
   static const sm = 10.0;
-  static const md = 14.0;
-  static const lg = 18.0;
-  static const xl = 24.0;
+  static const md = 16.0;
+  static const lg = 22.0;
+  static const xl = 28.0;
+  static const sheet = 30.0;
 }
 
 abstract final class AppShadows {
-  static const card = [BoxShadow(color: Color(0x140F172A), blurRadius: 18, offset: Offset(0, 6), spreadRadius: -6)];
-  static const soft = [BoxShadow(color: Color(0x0F0F172A), blurRadius: 8, offset: Offset(0, 2))];
-  static List<BoxShadow> button(Color c) => [BoxShadow(color: c.withValues(alpha: 0.32), blurRadius: 16, offset: const Offset(0, 6), spreadRadius: -4)];
+  static const card = [
+    BoxShadow(color: Color(0x0D123E78), blurRadius: 2, offset: Offset(0, 1)),
+    BoxShadow(color: Color(0x33123E78), blurRadius: 25, offset: Offset(0, 14), spreadRadius: -14),
+  ];
+  static const soft = [BoxShadow(color: Color(0x1A123E78), blurRadius: 10, offset: Offset(0, 3))];
+
+  /// Boutons et cartes poses sur une carte ou une photo.
+  static const floating = [BoxShadow(color: Color(0x73081E3C), blurRadius: 16, offset: Offset(0, 8), spreadRadius: -6)];
+
+  /// Grandes cartes avec de l'eau (situation, meteo, signalement).
+  static const water = [BoxShadow(color: Color(0x8C12304D), blurRadius: 30, offset: Offset(0, 18), spreadRadius: -16)];
+  static List<BoxShadow> button(Color c) => [BoxShadow(color: c.withValues(alpha: 0.55), blurRadius: 16, offset: const Offset(0, 10), spreadRadius: -8)];
 }
 
 /// Styles de texte (Poppins).
@@ -21,18 +31,18 @@ abstract final class AppText {
   static const family = 'Poppins';
   static const _tab = [FontFeature.tabularFigures()];
 
-  static const display = TextStyle(fontFamily: family, fontSize: 30, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.15);
-  static const h1 = TextStyle(fontFamily: family, fontSize: 24, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.25);
-  static const h2 = TextStyle(fontFamily: family, fontSize: 19, fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.3);
-  static const h3 = TextStyle(fontFamily: family, fontSize: 16, fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.35);
-  static const title = TextStyle(fontFamily: family, fontSize: 14.5, fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.35);
-  static const body = TextStyle(fontFamily: family, fontSize: 13.5, fontWeight: FontWeight.w400, color: AppColors.textPrimary, height: 1.5);
-  static const bodyMuted = TextStyle(fontFamily: family, fontSize: 13, fontWeight: FontWeight.w400, color: AppColors.textSecondary, height: 1.5);
-  static const caption = TextStyle(fontFamily: family, fontSize: 11.5, fontWeight: FontWeight.w400, color: AppColors.textSecondary, height: 1.4);
-  static const label = TextStyle(fontFamily: family, fontSize: 12, fontWeight: FontWeight.w500, color: AppColors.textSecondary, height: 1.3);
-  static const button = TextStyle(fontFamily: family, fontSize: 15, fontWeight: FontWeight.w600, height: 1.2);
-  static const link = TextStyle(fontFamily: family, fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.primary);
-  static const value = TextStyle(fontFamily: family, fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary, fontFeatures: _tab);
+  static const display = TextStyle(fontFamily: family, fontSize: 32, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.12, letterSpacing: -0.48);
+  static const h1 = TextStyle(fontFamily: family, fontSize: 27, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.2, letterSpacing: -0.4);
+  static const h2 = TextStyle(fontFamily: family, fontSize: 21, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.25, letterSpacing: -0.32);
+  static const h3 = TextStyle(fontFamily: family, fontSize: 17.5, fontWeight: FontWeight.w700, color: AppColors.textPrimary, height: 1.3, letterSpacing: -0.26);
+  static const title = TextStyle(fontFamily: family, fontSize: 15, fontWeight: FontWeight.w600, color: AppColors.textPrimary, height: 1.35);
+  static const body = TextStyle(fontFamily: family, fontSize: 14, fontWeight: FontWeight.w400, color: AppColors.textPrimary, height: 1.55);
+  static const bodyMuted = TextStyle(fontFamily: family, fontSize: 14, fontWeight: FontWeight.w400, color: AppColors.textSecondary, height: 1.5);
+  static const caption = TextStyle(fontFamily: family, fontSize: 12.5, fontWeight: FontWeight.w400, color: AppColors.textSecondary, height: 1.4);
+  static const label = TextStyle(fontFamily: family, fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.textSecondary, height: 1.3);
+  static const button = TextStyle(fontFamily: family, fontSize: 15.5, fontWeight: FontWeight.w600, height: 1.2);
+  static const link = TextStyle(fontFamily: family, fontSize: 14, fontWeight: FontWeight.w600, color: AppColors.primary);
+  static const value = TextStyle(fontFamily: family, fontSize: 18, fontWeight: FontWeight.w700, color: AppColors.textPrimary, fontFeatures: _tab, letterSpacing: -0.27);
 }
 
 abstract final class AppTheme {
@@ -70,7 +80,7 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 17),
         hintStyle: AppText.body.copyWith(color: AppColors.textMuted),
         labelStyle: AppText.body.copyWith(color: AppColors.textSecondary),
         floatingLabelStyle: AppText.label.copyWith(color: AppColors.primary, fontWeight: FontWeight.w500),
@@ -96,8 +106,9 @@ abstract final class AppTheme {
         backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
         showDragHandle: true,
-        dragHandleColor: AppColors.border,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl))),
+        dragHandleColor: Color(0xFFD5E1EE),
+        dragHandleSize: Size(40, 5),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet))),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: AppColors.surface,
@@ -111,5 +122,5 @@ abstract final class AppTheme {
   }
 
   static OutlineInputBorder _outline(Color c, [double w = 1]) =>
-      OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide(color: c, width: w));
+      OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c, width: w));
 }

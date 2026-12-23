@@ -5,8 +5,12 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 
 /// Bouton principal en pilule (Recevoir le code SMS, Envoyer, Commencer...).
+///
+/// Leger degrade vertical : bleu par defaut, bleu de la marque si [color] vaut [AppColors.brand],
+/// rouge si [color] vaut [AppColors.danger] ou [AppColors.alertRedDark]. Un bouton blanc (pose dans
+/// les vagues) reste uni, sans ombre coloree.
 class PrimaryButton extends StatelessWidget {
-  const PrimaryButton({super.key, required this.label, required this.onPressed, this.loading = false, this.color = AppColors.primary, this.foreground = Colors.white, this.icon, this.height = 54});
+  const PrimaryButton({super.key, required this.label, required this.onPressed, this.loading = false, this.color = AppColors.primary, this.foreground = Colors.white, this.icon, this.height = 56});
 
   final String label;
   final VoidCallback? onPressed;
@@ -16,33 +20,48 @@ class PrimaryButton extends StatelessWidget {
   final IconData? icon;
   final double height;
 
+  List<Color> get _gradient {
+    if (color == AppColors.primary) return AppColors.primaryButton;
+    if (color == AppColors.brand) return AppColors.brandButton;
+    if (color == AppColors.danger || color == AppColors.alertRedDark || color == AppColors.alertRed) return AppColors.dangerButton;
+    return [color, color];
+  }
+
   @override
   Widget build(BuildContext context) {
     final enabled = onPressed != null && !loading;
+    final colors = _gradient;
+    final white = color == Colors.white;
     return AnimatedOpacity(
       duration: const Duration(milliseconds: 200),
       opacity: onPressed == null ? 0.55 : 1,
       child: DecoratedBox(
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(height), boxShadow: enabled ? AppShadows.button(color) : null),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(height),
+          gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: colors),
+          boxShadow: enabled && !white ? AppShadows.button(colors.last) : null,
+        ),
         child: Material(
-          color: color,
+          type: MaterialType.transparency,
           shape: const StadiumBorder(),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: enabled ? onPressed : null,
-            child: SizedBox(
-              height: height,
-              width: double.infinity,
-              child: Center(
-                child: loading
-                    ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: foreground))
-                    : Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (icon != null) ...[Icon(icon, size: 19, color: foreground), const SizedBox(width: 8)],
-                          Flexible(child: Text(label, style: AppText.button.copyWith(color: foreground), overflow: TextOverflow.ellipsis)),
-                        ],
-                      ),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: height, minWidth: double.infinity),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+                child: Center(
+                  child: loading
+                      ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: foreground))
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (icon != null) ...[Icon(icon, size: 20, color: foreground), const SizedBox(width: 10)],
+                            Flexible(child: Text(label, textAlign: TextAlign.center, style: AppText.button.copyWith(color: foreground, fontSize: white ? 16 : 15.5, fontWeight: white ? FontWeight.w700 : FontWeight.w600))),
+                          ],
+                        ),
+                ),
               ),
             ),
           ),
@@ -54,7 +73,7 @@ class PrimaryButton extends StatelessWidget {
 
 /// Bouton blanc a bord fin (Continuer avec Google, actions secondaires).
 class OutlinePillButton extends StatelessWidget {
-  const OutlinePillButton({super.key, required this.label, required this.onPressed, this.leading, this.loading = false, this.foreground = AppColors.primary, this.height = 50});
+  const OutlinePillButton({super.key, required this.label, required this.onPressed, this.leading, this.loading = false, this.foreground = AppColors.primary, this.height = 52, this.background = AppColors.surface, this.borderColor = AppColors.border});
 
   final String label;
   final VoidCallback? onPressed;
@@ -62,35 +81,63 @@ class OutlinePillButton extends StatelessWidget {
   final bool loading;
   final Color foreground;
   final double height;
+  final Color background;
+  final Color borderColor;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.surface,
-      shape: const StadiumBorder(side: BorderSide(color: AppColors.border)),
+      color: background,
+      shape: StadiumBorder(side: BorderSide(color: borderColor)),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: loading ? null : onPressed,
-        child: SizedBox(
-          height: height,
-          width: double.infinity,
-          child: Center(
-            child: loading
-                ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.2, color: foreground))
-                : Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (leading != null) ...[leading!, const SizedBox(width: 10)],
-                      Flexible(
-                        child: Text(label, overflow: TextOverflow.ellipsis, style: AppText.button.copyWith(fontSize: 13.5, color: foreground)),
-                      ),
-                    ],
-                  ),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: height, minWidth: double.infinity),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+            child: Center(
+              child: loading
+                  ? SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.2, color: foreground))
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (leading != null) ...[leading!, const SizedBox(width: 10)],
+                        Flexible(
+                          child: Text(label, textAlign: TextAlign.center, style: AppText.button.copyWith(fontSize: 13.5, color: foreground)),
+                        ),
+                      ],
+                    ),
+            ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Lien centre en gras ("Retour a l'accueil", "Enregistrer dans mes trajets").
+class TextLinkButton extends StatelessWidget {
+  const TextLinkButton({super.key, required this.label, required this.onPressed, this.icon, this.color = AppColors.primary, this.fontSize = 14.5});
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final Color color;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) => TextButton(
+    onPressed: onPressed,
+    style: TextButton.styleFrom(foregroundColor: color, minimumSize: const Size(48, 48), shape: const StadiumBorder()),
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (icon != null) ...[Icon(icon, size: 19, color: color), const SizedBox(width: 8)],
+        Flexible(child: Text(label, textAlign: TextAlign.center, style: AppText.link.copyWith(color: color, fontSize: fontSize))),
+      ],
+    ),
+  );
 }
 
 /// Logo "G" officiel (vectoriel).
@@ -112,7 +159,7 @@ class GoogleLogo extends StatelessWidget {
 
 /// Bouton rond blanc (retour, zoom, localisation).
 class CircleIconButton extends StatelessWidget {
-  const CircleIconButton({super.key, required this.icon, required this.onPressed, required this.tooltip, this.size = 40, this.iconColor = AppColors.textPrimary, this.background = AppColors.surface, this.shadow = true});
+  const CircleIconButton({super.key, required this.icon, required this.onPressed, required this.tooltip, this.size = 44, this.iconColor = AppColors.textPrimary, this.background = AppColors.surface, this.shadow = true});
 
   final IconData icon;
   final VoidCallback? onPressed;
@@ -134,7 +181,7 @@ class CircleIconButton extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: InkWell(
             onTap: onPressed,
-            child: SizedBox(width: size, height: size, child: Icon(icon, size: size * 0.48, color: iconColor)),
+            child: SizedBox(width: size, height: size, child: Icon(icon, size: size * 0.45, color: iconColor)),
           ),
         ),
       ),

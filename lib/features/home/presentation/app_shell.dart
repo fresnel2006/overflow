@@ -44,12 +44,12 @@ class AppShell extends ConsumerWidget {
       bottomNavigationBar: DecoratedBox(
         decoration: const BoxDecoration(
           color: AppColors.surface,
-          border: Border(top: BorderSide(color: AppColors.divider)),
+          boxShadow: [BoxShadow(color: Color(0x2E123E78), offset: Offset(0, -8), blurRadius: 24, spreadRadius: -12)],
         ),
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 64,
+            height: 72,
             child: Row(
               children: [
                 for (var i = 0; i < items.length; i++)
@@ -97,12 +97,19 @@ class _NavItem extends StatelessWidget {
           children: [
             Stack(
               clipBehavior: Clip.none,
+              alignment: Alignment.center,
               children: [
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 200),
+                  width: 54,
+                  height: 30,
+                  decoration: BoxDecoration(color: active ? AppColors.primarySoft : Colors.transparent, borderRadius: BorderRadius.circular(15)),
+                ),
                 Icon(icon, size: 22, color: color),
                 if (badge)
                   Positioned(
-                    right: -3,
-                    top: -2,
+                    right: 13,
+                    top: 2,
                     child: Container(
                       width: 9,
                       height: 9,
@@ -112,11 +119,12 @@ class _NavItem extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppText.caption.copyWith(fontSize: 10.5, color: color, fontWeight: active ? FontWeight.w600 : FontWeight.w400),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(label, maxLines: 1, style: AppText.caption.copyWith(fontSize: 11, color: color, fontWeight: active ? FontWeight.w600 : FontWeight.w400)),
+              ),
             ),
           ],
         ),

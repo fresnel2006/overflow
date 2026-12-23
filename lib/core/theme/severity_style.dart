@@ -12,9 +12,9 @@ extension SeverityStyle on Severity {
   };
 
   Color get textColor => switch (this) {
-    Severity.normal => AppColors.success,
+    Severity.normal => AppColors.successText,
     Severity.vigilance => AppColors.warningText,
-    Severity.danger => AppColors.danger,
+    Severity.danger => AppColors.dangerText,
   };
 
   Color get softColor => switch (this) {
@@ -35,7 +35,7 @@ extension RiskStyle on RiskLevel {
 extension TrendStyle on Trend {
   IconData get icon => switch (this) {
     Trend.rising => LucideIcons.trendingUp,
-    Trend.stable => LucideIcons.moveRight,
+    Trend.stable => LucideIcons.minus,
     Trend.falling => LucideIcons.trendingDown,
   };
 }

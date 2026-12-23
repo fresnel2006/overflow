@@ -8,7 +8,8 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/banners.dart';
 import '../../../../core/widgets/headers.dart';
 
-/// Gabarit commun des ecrans Connexion, Creer un compte et Verification OTP.
+/// Gabarit commun des ecrans Connexion, Creer un compte et Verification OTP :
+/// ciel clair en haut, carte blanche, vagues bleu nuit collees en bas de l'ecran.
 class AuthScaffold extends StatelessWidget {
   const AuthScaffold({super.key, required this.title, required this.subtitle, required this.card, this.footer, this.onBack, this.showBanner = true});
 
@@ -21,43 +22,55 @@ class AuthScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         backgroundColor: AppColors.background,
-        body: SafeArea(
-          child: LayoutBuilder(
-            builder: (context, box) => SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-              child: ConstrainedBox(
-                constraints: BoxConstraints(minHeight: box.maxHeight - 24),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 480),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AuthHeader(onBack: onBack),
-                        const SizedBox(height: 28),
-                        Text(title, style: AppText.h1),
-                        const SizedBox(height: 8),
-                        DefaultTextStyle.merge(style: AppText.bodyMuted, child: subtitle),
-                        const SizedBox(height: 24),
-                        Container(
-                          padding: const EdgeInsets.fromLTRB(16, 20, 16, 22),
-                          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.xl), boxShadow: AppShadows.card),
-                          child: card,
+        body: Stack(
+          children: [
+            const PageSky(height: 330),
+            CustomScrollView(
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 480),
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(20, top + 6, 20, 0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                AuthHeader(onBack: onBack),
+                                const SizedBox(height: 20),
+                                Text(title, style: AppText.h1.copyWith(fontSize: 29)),
+                                const SizedBox(height: 7),
+                                DefaultTextStyle.merge(style: AppText.bodyMuted, child: subtitle),
+                                const SizedBox(height: 22),
+                                Container(
+                                  padding: const EdgeInsets.fromLTRB(18, 24, 18, 22),
+                                  decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.xl), boxShadow: AppShadows.card),
+                                  child: card,
+                                ),
+                                if (footer != null) ...[const SizedBox(height: 18), footer!],
+                              ],
+                            ),
+                          ),
                         ),
-                        if (footer != null) ...[const SizedBox(height: 24), footer!],
-                        const SizedBox(height: 24),
-                        if (showBanner) const AuthInfoBanner(),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Spacer(),
+                      if (showBanner) const AuthInfoBanner() else SizedBox(height: MediaQuery.paddingOf(context).bottom + 16),
+                    ],
                   ),
                 ),
-              ),
+              ],
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -76,13 +89,13 @@ class AuthFooterLink extends StatelessWidget {
     alignment: WrapAlignment.center,
     crossAxisAlignment: WrapCrossAlignment.center,
     children: [
-      Text('$text ', style: AppText.bodyMuted),
+      Text('$text ', style: AppText.bodyMuted.copyWith(fontSize: 14.5)),
       InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(6),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 2),
-          child: Text(link, style: AppText.link),
+          child: Text(link, style: AppText.link.copyWith(fontSize: 14.5)),
         ),
       ),
     ],

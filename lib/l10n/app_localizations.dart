@@ -331,7 +331,7 @@ abstract class AppLocalizations {
   /// No description provided for @authBannerSubtitle.
   ///
   /// In fr, this message translates to:
-  /// **'Abidjan · Protéger · Agir'**
+  /// **'Abidjan - Protéger - Agir'**
   String get authBannerSubtitle;
 
   /// No description provided for @authRegisterTitle.
@@ -1941,6 +1941,19 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Urgence'**
   String get mapEmergency;
+
+  /// No description provided for @levelCardSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{overline}. {title}. Niveau de l\'eau : {level} centimètres. {threshold}. {place}. {updated}.'**
+  String levelCardSemantics(
+    String overline,
+    String title,
+    int level,
+    String threshold,
+    String place,
+    String updated,
+  );
 }
 
 class _AppLocalizationsDelegate
