@@ -1108,4 +1108,72 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mapAvoidZone => 'Trajet qui évite cette zone';
+
+  @override
+  String alertsActiveFlood(String commune) {
+    return 'Inondation à $commune';
+  }
+
+  @override
+  String alertsActiveWarning(String commune) {
+    return 'Vigilance à $commune';
+  }
+
+  @override
+  String alertsSince(String time) {
+    return 'Depuis $time';
+  }
+
+  @override
+  String alertsDayTime(int day, String time) {
+    return 'le $day à $time';
+  }
+
+  @override
+  String get awarenessReportDrain => 'Signaler un caniveau bouché';
+
+  @override
+  String alertIssuedOn(String date, String time) {
+    return 'Émise le $date à $time';
+  }
+
+  @override
+  String alertDangerAt(int cm) {
+    return 'Danger à $cm cm';
+  }
+
+  @override
+  String alertVigilanceAt(int cm) {
+    return 'Vigilance à $cm cm';
+  }
+
+  @override
+  String get alertListen => 'Écouter';
+
+  @override
+  String get alertUnderstand => 'Comprendre';
+
+  @override
+  String get alertStreetQuestion => 'L\'eau est-elle dans votre rue ?';
+
+  @override
+  String alertStreetCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count habitants ont déjà répondu oui.',
+      one: '1 habitant a déjà répondu oui.',
+      zero: 'Personne n\'a encore répondu oui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get alertStreetThanks => 'Merci, votre réponse aide vos voisins.';
+
+  @override
+  String get commonYes => 'Oui';
+
+  @override
+  String get commonNo => 'Non';
 }

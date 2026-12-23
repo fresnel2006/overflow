@@ -47,9 +47,9 @@ extension AlertKindStyle on AlertKind {
 
 extension InstructionIconStyle on InstructionIcon {
   IconData get icon => switch (this) {
-    InstructionIcon.avoid => LucideIcons.triangleAlert,
-    InstructionIcon.road => LucideIcons.map,
-    InstructionIcon.shelter => LucideIcons.mapPin,
+    InstructionIcon.avoid => LucideIcons.footprints,
+    InstructionIcon.road => LucideIcons.carFront,
+    InstructionIcon.shelter => LucideIcons.housePlus,
     InstructionIcon.power => LucideIcons.zap,
     InstructionIcon.phone => LucideIcons.phone,
     InstructionIcon.water => LucideIcons.waves,

@@ -2092,6 +2092,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Trajet qui évite cette zone'**
   String get mapAvoidZone;
+
+  /// No description provided for @alertsActiveFlood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Inondation à {commune}'**
+  String alertsActiveFlood(String commune);
+
+  /// No description provided for @alertsActiveWarning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vigilance à {commune}'**
+  String alertsActiveWarning(String commune);
+
+  /// No description provided for @alertsSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis {time}'**
+  String alertsSince(String time);
+
+  /// No description provided for @alertsDayTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'le {day} à {time}'**
+  String alertsDayTime(int day, String time);
+
+  /// No description provided for @awarenessReportDrain.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler un caniveau bouché'**
+  String get awarenessReportDrain;
+
+  /// No description provided for @alertIssuedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Émise le {date} à {time}'**
+  String alertIssuedOn(String date, String time);
+
+  /// No description provided for @alertDangerAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Danger à {cm} cm'**
+  String alertDangerAt(int cm);
+
+  /// No description provided for @alertVigilanceAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vigilance à {cm} cm'**
+  String alertVigilanceAt(int cm);
+
+  /// No description provided for @alertListen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter'**
+  String get alertListen;
+
+  /// No description provided for @alertUnderstand.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comprendre'**
+  String get alertUnderstand;
+
+  /// No description provided for @alertStreetQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'eau est-elle dans votre rue ?'**
+  String get alertStreetQuestion;
+
+  /// No description provided for @alertStreetCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Personne n\'a encore répondu oui.} =1{1 habitant a déjà répondu oui.} other{{count} habitants ont déjà répondu oui.}}'**
+  String alertStreetCount(int count);
+
+  /// No description provided for @alertStreetThanks.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, votre réponse aide vos voisins.'**
+  String get alertStreetThanks;
+
+  /// No description provided for @commonYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Oui'**
+  String get commonYes;
+
+  /// No description provided for @commonNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Non'**
+  String get commonNo;
 }
 
 class _AppLocalizationsDelegate

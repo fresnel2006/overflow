@@ -5,9 +5,11 @@ import '../../../core/network/api_client.dart';
 import '../../auth/presentation/auth_providers.dart';
 import '../data/alert_repositories.dart';
 import '../data/awareness_repositories.dart';
+import '../data/street_water_repositories.dart';
 import '../domain/alert_repository.dart';
 import '../domain/awareness_article.dart';
 import '../domain/flood_alert.dart';
+import '../domain/street_water_repository.dart';
 
 final alertRepositoryProvider = Provider<AlertRepository>((ref) {
   final c = ref.watch(appConfigProvider);
@@ -42,3 +44,10 @@ final myZoneActiveAlertProvider = Provider<FloodAlert?>((ref) {
     ..sort((a, b) => b.severity.index.compareTo(a.severity.index));
   return mine.firstOrNull;
 });
+
+final streetWaterRepositoryProvider = Provider<StreetWaterRepository>((ref) {
+  if (ref.watch(appConfigProvider).useMocks) return MockStreetWaterRepository();
+  return LocalStreetWaterRepository();
+});
+
+final streetWaterProvider = FutureProvider.autoDispose.family<StreetWaterStatus, String>((ref, alertId) => ref.watch(streetWaterRepositoryProvider).status(alertId));

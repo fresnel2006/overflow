@@ -502,5 +502,82 @@
   "simpleModeTitle": "Mode simple",
   "mapLegendMedium": "Moyen",
   "mapLegendLow": "Faible",
-  "mapAvoidZone": "Trajet qui évite cette zone"
+  "mapAvoidZone": "Trajet qui évite cette zone",
+  "alertsActiveFlood": "Inondation à {commune}",
+  "@alertsActiveFlood": {
+    "placeholders": {
+      "commune": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsActiveWarning": "Vigilance à {commune}",
+  "@alertsActiveWarning": {
+    "placeholders": {
+      "commune": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsSince": "Depuis {time}",
+  "@alertsSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsDayTime": "le {day} à {time}",
+  "@alertsDayTime": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "awarenessReportDrain": "Signaler un caniveau bouché",
+  "alertIssuedOn": "Émise le {date} à {time}",
+  "@alertIssuedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDangerAt": "Danger à {cm} cm",
+  "@alertDangerAt": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "alertVigilanceAt": "Vigilance à {cm} cm",
+  "@alertVigilanceAt": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "alertListen": "Écouter",
+  "alertUnderstand": "Comprendre",
+  "alertStreetQuestion": "L'eau est-elle dans votre rue ?",
+  "alertStreetCount": "{count, plural, =0{Personne n'a encore répondu oui.} =1{1 habitant a déjà répondu oui.} other{{count} habitants ont déjà répondu oui.}}",
+  "@alertStreetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "alertStreetThanks": "Merci, votre réponse aide vos voisins.",
+  "commonYes": "Oui",
+  "commonNo": "Non"
 }
