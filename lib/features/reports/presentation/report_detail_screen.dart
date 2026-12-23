@@ -43,10 +43,11 @@ class ReportDetailScreen extends ConsumerWidget {
                         child: AspectRatio(
                           aspectRatio: 1.6,
                           child: r.localPhotoPath != null
-                              ? Image.file(File(r.localPhotoPath!), fit: BoxFit.cover)
+                              ? Image.file(File(r.localPhotoPath!), fit: BoxFit.cover, cacheWidth: 1080)
                               : Image.network(
                                   r.photoUrl!,
                                   fit: BoxFit.cover,
+                                  cacheWidth: 1080,
                                   errorBuilder: (_, _, _) => const ColoredBox(color: AppColors.surfaceMuted, child: Icon(LucideIcons.image, color: AppColors.textMuted)),
                                 ),
                         ),

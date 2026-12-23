@@ -49,3 +49,6 @@ app.*.map.json
 
 # Overflow : configuration locale (cles API)
 assets/config/app.env
+
+# Sorties de build Android
+/android/build/

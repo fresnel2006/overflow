@@ -128,7 +128,11 @@ class FloodViewerNotifier extends Notifier<FloodViewerState> {
 
   void toggleTheme() => setTheme(state.theme == FloodTheme.dark ? FloodTheme.light : FloodTheme.dark);
 
-  void setHeading(double h) => state = state.copyWith(heading: h);
+  void setHeading(double h) {
+    // Ignore les micro-variations du cap : evite un rafraichissement a chaque image pendant la rotation.
+    if ((h - state.heading).abs() < 0.5) return;
+    state = state.copyWith(heading: h);
+  }
 }
 
 final floodViewerProvider = NotifierProvider.autoDispose<FloodViewerNotifier, FloodViewerState>(FloodViewerNotifier.new);

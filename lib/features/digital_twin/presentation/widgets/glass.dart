@@ -1,5 +1,3 @@
-import 'dart:ui';
-
 import 'package:flutter/material.dart';
 
 import '../twin_palette.dart';
@@ -16,7 +14,8 @@ class Fx {
   Color get onAccent => dark ? TwinColors.navy : Colors.white;
   Color get hover => accent.withValues(alpha: dark ? 0.16 : 0.09);
   Color get track => text.withValues(alpha: 0.1);
-  Color get fill => dark ? TwinColors.navy.withValues(alpha: 0.66) : Colors.white.withValues(alpha: 0.7);
+  // Plus opaque qu'avant : il n'y a plus de flou derriere pour garder le texte lisible.
+  Color get fill => dark ? TwinColors.navy.withValues(alpha: 0.88) : Colors.white.withValues(alpha: 0.92);
   Color get border => dark ? Colors.white.withValues(alpha: 0.1) : Colors.white.withValues(alpha: 0.75);
   List<BoxShadow> get shadow => [
     BoxShadow(color: (dark ? Colors.black : TwinColors.navy).withValues(alpha: dark ? 0.45 : 0.18), blurRadius: 30, spreadRadius: -12, offset: const Offset(0, 10)),
@@ -40,22 +39,17 @@ class Glass extends StatelessWidget {
     return Container(
       width: width,
       decoration: BoxDecoration(borderRadius: r, boxShadow: fx.shadow),
-      child: ClipRRect(
-        borderRadius: r,
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 400),
-            curve: Curves.easeOutCubic,
-            padding: padding,
-            decoration: BoxDecoration(
-              color: fx.fill,
-              borderRadius: r,
-              border: Border.all(color: fx.border),
-            ),
-            child: DefaultTextStyle.merge(style: TextStyle(color: fx.text), child: child),
-          ),
+      // Pas de BackdropFilter : un flou au-dessus de la scene 3D etait recalcule a chaque image (saccades).
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeOutCubic,
+        padding: padding,
+        decoration: BoxDecoration(
+          color: fx.fill,
+          borderRadius: r,
+          border: Border.all(color: fx.border),
         ),
+        child: DefaultTextStyle.merge(style: TextStyle(color: fx.text), child: child),
       ),
     );
   }

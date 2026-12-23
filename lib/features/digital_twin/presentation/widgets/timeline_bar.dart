@@ -25,7 +25,8 @@ class _TimelineBarState extends ConsumerState<TimelineBar> {
 
   @override
   Widget build(BuildContext context) {
-    final s = ref.watch(floodViewerProvider);
+    ref.watch(floodViewerProvider.select((s) => (s.dataset, s.activeScenarioId, s.timeIndex, s.playing)));
+    final s = ref.read(floodViewerProvider);
     final n = ref.read(floodViewerProvider.notifier);
     final timeline = s.timeline;
     if (timeline == null || timeline.length < 2) return const SizedBox.shrink();

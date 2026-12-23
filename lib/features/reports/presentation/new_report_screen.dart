@@ -268,7 +268,7 @@ class _PhotoZone extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(AppRadius.lg),
             child: photo != null
-                ? Image.file(File(photo!.path), fit: BoxFit.cover)
+                ? Image.file(File(photo!.path), fit: BoxFit.cover, cacheWidth: 1080)
                 : ColoredBox(
                     color: AppColors.primarySoft.withValues(alpha: 0.6),
                     child: Padding(

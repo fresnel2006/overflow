@@ -18,7 +18,7 @@ class OverflowLogo extends StatelessWidget {
     width: size,
     height: size,
     child: Center(
-      child: Image.asset('assets/images/overflow_goutte_hd.png', height: size * 0.77, fit: BoxFit.contain, filterQuality: FilterQuality.medium, semanticLabel: 'Overflow'),
+      child: Image.asset('assets/images/overflow_goutte_hd.png', height: size * 0.77, cacheHeight: (size * 0.77 * MediaQuery.devicePixelRatioOf(context)).round(), fit: BoxFit.contain, filterQuality: FilterQuality.medium, semanticLabel: 'Overflow'),
     ),
   );
 }

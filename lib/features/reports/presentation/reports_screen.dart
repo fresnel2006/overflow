@@ -141,9 +141,9 @@ class ReportThumb extends StatelessWidget {
     final fallback = IconTile(icon: report.type.icon, color: AppColors.primary, background: AppColors.primarySoft, size: size, radius: 12);
     Widget? image;
     if (report.localPhotoPath != null) {
-      image = Image.file(File(report.localPhotoPath!), fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback);
+      image = Image.file(File(report.localPhotoPath!), fit: BoxFit.cover, cacheWidth: 240, errorBuilder: (_, _, _) => fallback);
     } else if (report.photoUrl != null) {
-      image = Image.network(report.photoUrl!, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback);
+      image = Image.network(report.photoUrl!, fit: BoxFit.cover, cacheWidth: 240, errorBuilder: (_, _, _) => fallback);
     }
     if (image == null) return fallback;
     return ClipRRect(borderRadius: BorderRadius.circular(12), child: SizedBox(width: size, height: size, child: image));

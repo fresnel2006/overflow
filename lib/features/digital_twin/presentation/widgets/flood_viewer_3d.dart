@@ -80,11 +80,20 @@ class _FloodViewer3DState extends ConsumerState<FloodViewer3D> with SingleTicker
   @override
   void initState() {
     super.initState();
-    _ticker = createTicker(_onTick)..start();
+    // Le ticker ne tourne que pendant la lecture (avant : 60 appels/s meme a l'arret).
+    _ticker = createTicker(_onTick);
     _subs
       ..add(_c.onScenarioChange.listen((id) => _n.setActiveScenario(id)))
       ..add(_c.onCameraChange.listen((e) => _n.setHeading(e.heading)));
     ref.listenManual(floodViewerProvider, _onState);
+    ref.listenManual(floodViewerProvider.select((s) => s.playing), (_, playing) {
+      if (playing && !_ticker.isActive) {
+        _lastTick = Duration.zero;
+        _ticker.start();
+      } else if (!playing && _ticker.isActive) {
+        _ticker.stop();
+      }
+    });
     // Pas de modification de provider pendant la construction de l'arbre.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _n.setDataset(widget.dataset);

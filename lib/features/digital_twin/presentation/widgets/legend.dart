@@ -23,7 +23,8 @@ class _ScenarioLegendState extends ConsumerState<ScenarioLegend> {
 
   @override
   Widget build(BuildContext context) {
-    final s = ref.watch(floodViewerProvider);
+    ref.watch(floodViewerProvider.select((s) => (s.dataset, s.activeScenarioId, s.timeIndex)));
+    final s = ref.read(floodViewerProvider);
     final fx = Fx.of(context);
     final levels = s.levels;
 
