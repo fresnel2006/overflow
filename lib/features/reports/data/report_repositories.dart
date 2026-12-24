@@ -21,6 +21,7 @@ class MockReportRepository implements ReportRepository {
         commune: 'Cocody',
         lat: 5.3541,
         lon: -4.0102,
+        photoUrl: 'asset:assets/images/design/caniveau.jpg',
         status: ReportStatus.inProgress,
         createdAt: now.subtract(const Duration(days: 1, hours: 3)),
         history: [
@@ -36,6 +37,7 @@ class MockReportRepository implements ReportRepository {
         commune: 'Cocody',
         lat: 5.3712,
         lon: -3.9562,
+        photoUrl: 'asset:assets/images/design/route_inondee.jpg',
         status: ReportStatus.resolved,
         createdAt: now.subtract(const Duration(days: 9)),
         history: [

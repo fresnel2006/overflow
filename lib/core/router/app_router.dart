@@ -27,6 +27,7 @@ import '../../features/profile/presentation/terms_screen.dart';
 import '../../features/profile/presentation/zone_screen.dart';
 import '../../features/reports/presentation/new_report_screen.dart';
 import '../../features/reports/presentation/report_detail_screen.dart';
+import '../../features/reports/presentation/report_sent_screen.dart';
 import '../../features/reports/presentation/reports_screen.dart';
 import '../../features/water_levels/presentation/station_detail_screen.dart';
 import '../../features/water_levels/presentation/stations_screen.dart';
@@ -85,6 +86,7 @@ abstract final class Routes {
   static String alert(String id) => '/alert/$id';
   static String article(String id) => '/awareness/$id';
   static String report(String id) => '/report/$id';
+  static String reportSent(String id) => '/report-sent/$id';
   static String mapFocus({String? zone, String? station}) =>
       Uri(path: map, queryParameters: {'zone': ?zone, 'station': ?station}).toString();
   static String alertsFilter(String filter) => '$alerts?filter=$filter';
@@ -210,6 +212,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/station/:id', builder: (_, s) => StationDetailScreen(stationId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/awareness/:id', builder: (_, s) => ArticleScreen(articleId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.newReport, builder: (_, _) => const NewReportScreen()),
+      GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/report-sent/:id', builder: (_, s) => ReportSentScreen(reportId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/report/:id', builder: (_, s) => ReportDetailScreen(reportId: s.pathParameters['id']!)),
       GoRoute(
         parentNavigatorKey: rootNavigatorKey,

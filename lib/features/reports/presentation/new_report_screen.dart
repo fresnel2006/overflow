@@ -15,7 +15,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/headers.dart';
-import '../../../core/widgets/pill_chips.dart';
+import '../../../core/widgets/water_waves.dart';
 import '../../auth/presentation/auth_providers.dart';
 import '../../profile/presentation/widgets/commune_picker.dart';
 import '../domain/citizen_report.dart';
@@ -147,25 +147,7 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
       );
       ref.invalidate(myReportsProvider);
       if (!mounted) return;
-      await showDialog<void>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          icon: const Icon(LucideIcons.circleCheck, color: AppColors.success, size: 40),
-          title: Text(l.reportSentTitle, textAlign: TextAlign.center),
-          content: Text(l.reportSentMessage, textAlign: TextAlign.center),
-          actionsAlignment: MainAxisAlignment.center,
-          actions: [
-            FilledButton(
-              onPressed: () => Navigator.pop(ctx),
-              style: FilledButton.styleFrom(backgroundColor: AppColors.primary, shape: const StadiumBorder()),
-              child: Text(l.reportTrack),
-            ),
-          ],
-        ),
-      );
-      if (!mounted) return;
-      context.pop();
-      context.push(Routes.report(report.id));
+      context.pushReplacement(Routes.reportSent(report.id));
     } on AppException catch (e) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(describeError(l, e).message)));
     } finally {
@@ -176,119 +158,117 @@ class _NewReportScreenState extends ConsumerState<NewReportScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    final bottom = MediaQuery.paddingOf(context).bottom;
+    final fieldBorder = OutlineInputBorder(borderRadius: BorderRadius.circular(20), borderSide: const BorderSide(color: AppColors.border));
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            PageHeader(title: l.reportFormTitle, fallback: Routes.reports),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-                children: [
-                  _PhotoZone(photo: _photo, prompt: l.reportPhotoPrompt, onTap: _pickPhoto),
-                  const SizedBox(height: 6),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: _pickPhoto,
-                      style: TextButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 4)),
-                      icon: const Icon(LucideIcons.camera, size: 16),
-                      label: Text(_photo == null ? l.reportTakePhoto : l.reportChangePhoto, style: AppText.link),
+      body: SkyBackground(
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              PageHeader(title: l.reportFormTitle, fallback: Routes.reports),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+                  children: [
+                    _PhotoZone(photo: _photo, prompt: l.reportPhotoPrompt, changeLabel: l.reportChangePhoto, onTap: _pickPhoto),
+                    const SizedBox(height: 20),
+                    Text(l.reportType, style: AppText.title.copyWith(fontSize: 16)),
+                    const SizedBox(height: 12),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (final (i, t) in ReportType.values.indexed) ...[
+                            if (i > 0) const SizedBox(width: 10),
+                            Expanded(child: _TypeTile(type: t, selected: t == _type, onTap: () => setState(() => _type = t))),
+                          ],
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(l.reportDescription, style: AppText.title),
-                  const SizedBox(height: 8),
-                  TextField(
-                    controller: _description,
-                    maxLines: 4,
-                    minLines: 3,
-                    maxLength: _maxChars,
-                    textCapitalization: TextCapitalization.sentences,
-                    style: AppText.body,
-                    decoration: InputDecoration(
-                      hintText: l.reportDescriptionHint,
-                      errorText: _descriptionError,
-                      fillColor: AppColors.surfaceMuted,
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.md), borderSide: BorderSide.none),
-                      counterStyle: AppText.caption.copyWith(fontSize: 10.5),
+                    const SizedBox(height: 20),
+                    Text(l.reportDescription, style: AppText.title.copyWith(fontSize: 16)),
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _description,
+                      maxLines: 4,
+                      minLines: 3,
+                      maxLength: _maxChars,
+                      textCapitalization: TextCapitalization.sentences,
+                      style: AppText.body.copyWith(fontSize: 15, height: 1.55),
+                      decoration: InputDecoration(
+                        hintText: l.reportDescriptionHint,
+                        errorText: _descriptionError,
+                        fillColor: AppColors.surface,
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+                        border: fieldBorder,
+                        enabledBorder: fieldBorder,
+                        focusedBorder: fieldBorder.copyWith(borderSide: const BorderSide(color: AppColors.primary, width: 1.5)),
+                      ),
+                      buildCounter: (_, {required currentLength, required isFocused, maxLength}) =>
+                          Text('$currentLength/$maxLength', style: AppText.caption.copyWith(fontSize: 13)),
                     ),
-                    buildCounter: (_, {required currentLength, required isFocused, maxLength}) =>
-                        Text('$currentLength/$maxLength', style: AppText.caption.copyWith(fontSize: 10.5)),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(l.reportLocation, style: AppText.title),
-                  const SizedBox(height: 8),
-                  _LocationBox(
-                    commune: _commune,
-                    state: _loc,
-                    onModify: _chooseCommune,
-                    onRetry: _locate,
-                  ),
-                  const SizedBox(height: 18),
-                  Text(l.reportType, style: AppText.title),
-                  const SizedBox(height: 10),
-                  PillChips<ReportType>(
-                    scrollable: false,
-                    padding: EdgeInsets.zero,
-                    items: [for (final t in ReportType.values) (t, t.label(l))],
-                    selected: _type,
-                    onSelected: (t) => setState(() => _type = t),
-                  ),
-                ],
+                    const SizedBox(height: 12),
+                    Text(l.reportLocation, style: AppText.title.copyWith(fontSize: 16)),
+                    const SizedBox(height: 12),
+                    _LocationBox(commune: _commune, state: _loc, onModify: _chooseCommune, onRetry: _locate),
+                  ],
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-              child: PrimaryButton(label: l.reportSend, loading: _sending, onPressed: _commune == null ? null : _submit),
-            ),
-          ],
+              // Envoi pose dans l'eau.
+              WaterWaves(
+                height: 112 + bottom,
+                crest: 22,
+                padding: EdgeInsets.fromLTRB(20, 0, 20, 14 + bottom),
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: PrimaryButton(
+                    label: l.reportSend,
+                    color: Colors.white,
+                    foreground: AppColors.brand,
+                    loading: _sending,
+                    onPressed: _commune == null ? null : _submit,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
 }
 
-class _PhotoZone extends StatelessWidget {
-  const _PhotoZone({required this.photo, required this.prompt, required this.onTap});
-  final XFile? photo;
-  final String prompt;
+/// Type de probleme : tuile avec icone, bordee de bleu quand elle est choisie.
+class _TypeTile extends StatelessWidget {
+  const _TypeTile({required this.type, required this.selected, required this.onTap});
+  final ReportType type;
+  final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
+    selected: selected,
     button: true,
-    label: prompt,
-    child: GestureDetector(
-      onTap: onTap,
-      child: AspectRatio(
-        aspectRatio: 1.75,
-        child: CustomPaint(
-          foregroundPainter: photo == null ? const _DashedBorder() : null,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.lg),
-            child: photo != null
-                ? Image.file(File(photo!.path), fit: BoxFit.cover, cacheWidth: 1080)
-                : ColoredBox(
-                    color: AppColors.primarySoft.withValues(alpha: 0.6),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              Icon(LucideIcons.camera, size: 54, color: AppColors.primary),
-                              Positioned(left: -16, top: -8, child: Icon(LucideIcons.sparkles, size: 18, color: AppColors.primary)),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Text(prompt, textAlign: TextAlign.center, style: AppText.caption.copyWith(color: AppColors.primary, fontWeight: FontWeight.w500, fontSize: 12.5)),
-                        ],
-                      ),
-                    ),
-                  ),
+    child: Material(
+      color: selected ? AppColors.primarySoft : AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(color: selected ? AppColors.primary : Colors.transparent, width: 2),
+      ),
+      clipBehavior: Clip.antiAlias,
+      elevation: selected ? 0 : 0,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 14),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(type.tileIcon, size: 26, color: AppColors.primary),
+              const SizedBox(height: 8),
+              Text(type.label(context.l10n), textAlign: TextAlign.center, style: AppText.title.copyWith(fontSize: 13.5, fontWeight: FontWeight.w500, height: 1.3)),
+            ],
           ),
         ),
       ),
@@ -296,12 +276,99 @@ class _PhotoZone extends StatelessWidget {
   );
 }
 
+class _PhotoZone extends StatelessWidget {
+  const _PhotoZone({required this.photo, required this.prompt, required this.changeLabel, required this.onTap});
+  final XFile? photo;
+  final String prompt;
+  final String changeLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    if (photo != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(26),
+        child: AspectRatio(
+          aspectRatio: 1.4,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.file(File(photo!.path), fit: BoxFit.cover, cacheWidth: 1080),
+              Positioned(
+                right: 14,
+                bottom: 14,
+                child: Material(
+                  color: AppColors.surface,
+                  shape: const StadiumBorder(),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: onTap,
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(LucideIcons.camera, size: 19, color: AppColors.primary),
+                            const SizedBox(width: 10),
+                            Text(changeLabel, style: AppText.title.copyWith(fontSize: 15)),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+    return Semantics(
+      button: true,
+      label: prompt,
+      child: GestureDetector(
+        onTap: onTap,
+        child: AspectRatio(
+          aspectRatio: 1.4,
+          child: CustomPaint(
+            foregroundPainter: const _DashedBorder(),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(26),
+              child: ColoredBox(
+                color: AppColors.surface.withValues(alpha: 0.7),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 28),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Container(
+                        width: 72,
+                        height: 72,
+                        decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
+                        child: const Icon(LucideIcons.camera, size: 32, color: AppColors.primary),
+                      ),
+                      const SizedBox(height: 14),
+                      Text(prompt, textAlign: TextAlign.center, style: AppText.body.copyWith(color: AppColors.primary, fontWeight: FontWeight.w500, fontSize: 14)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _DashedBorder extends CustomPainter {
   const _DashedBorder();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rrect = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(AppRadius.lg));
+    final rrect = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(26));
     final paint = Paint()
       ..color = AppColors.primary.withValues(alpha: 0.7)
       ..style = PaintingStyle.stroke
@@ -334,31 +401,31 @@ class _LocationBox extends StatelessWidget {
       _LocState.unavailable => l.reportLocationUnavailable,
     };
     return Container(
-      padding: const EdgeInsets.fromLTRB(12, 10, 6, 10),
-      decoration: BoxDecoration(color: AppColors.surfaceMuted, borderRadius: BorderRadius.circular(AppRadius.md)),
+      padding: const EdgeInsets.fromLTRB(14, 12, 6, 12),
+      decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.lg), boxShadow: AppShadows.card),
       child: Row(
         children: [
           Container(
-            width: 38,
-            height: 38,
+            width: 56,
+            height: 56,
             decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
             child: state == _LocState.locating
-                ? const Padding(padding: EdgeInsets.all(10), child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(LucideIcons.mapPin, size: 18, color: AppColors.primary),
+                ? const Padding(padding: EdgeInsets.all(18), child: CircularProgressIndicator(strokeWidth: 2))
+                : const Icon(LucideIcons.mapPin, size: 24, color: AppColors.primary),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(commune == null ? '-' : '$commune, Abidjan', style: AppText.title.copyWith(fontSize: 13.5)),
-                Text(subtitle, style: AppText.caption.copyWith(color: state == _LocState.unavailable ? AppColors.warningText : null)),
+                Text(commune == null ? '-' : l.reportPlace(commune!), style: AppText.title.copyWith(fontSize: 16)),
+                Text(subtitle, style: AppText.bodyMuted.copyWith(fontSize: 13.5, color: state == _LocState.unavailable ? AppColors.warningText : null)),
               ],
             ),
           ),
           if (state == _LocState.unavailable)
             IconButton(tooltip: l.commonRetry, onPressed: onRetry, icon: const Icon(LucideIcons.refreshCw, size: 18, color: AppColors.primary)),
-          TextButton(onPressed: onModify, child: Text(l.reportModify, style: AppText.link)),
+          TextLinkButton(label: l.reportModify, onPressed: onModify, fontSize: 15),
         ],
       ),
     );

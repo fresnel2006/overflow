@@ -2260,6 +2260,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{commune}, Abidjan, mis à jour {time}'**
   String weatherFooter(String commune, String time);
+
+  /// No description provided for @reportCommunityTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agir dans mon quartier'**
+  String get reportCommunityTitle;
+
+  /// No description provided for @reportCommunitySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Curages et nettoyages près de chez vous'**
+  String get reportCommunitySubtitle;
+
+  /// No description provided for @reportPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'{commune}, Abidjan'**
+  String reportPlace(String commune);
+
+  /// No description provided for @reportBackHome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à l\'accueil'**
+  String get reportBackHome;
+
+  /// No description provided for @reportPlaceDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'{commune}, Abidjan, le {date} à {time}'**
+  String reportPlaceDate(String commune, String date, String time);
+
+  /// No description provided for @reportDateTime.
+  ///
+  /// In fr, this message translates to:
+  /// **'{date} à {time}'**
+  String reportDateTime(String date, String time);
+
+  /// No description provided for @reportNextNotify.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous recevrez une notification'**
+  String get reportNextNotify;
 }
 
 class _AppLocalizationsDelegate

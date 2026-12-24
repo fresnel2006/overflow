@@ -651,5 +651,42 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reportCommunityTitle": "Agir dans mon quartier",
+  "reportCommunitySubtitle": "Curages et nettoyages près de chez vous",
+  "reportPlace": "{commune}, Abidjan",
+  "@reportPlace": {
+    "placeholders": {
+      "commune": {
+        "type": "String"
+      }
+    }
+  },
+  "reportBackHome": "Retour à l'accueil",
+  "reportPlaceDate": "{commune}, Abidjan, le {date} à {time}",
+  "@reportPlaceDate": {
+    "placeholders": {
+      "commune": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDateTime": "{date} à {time}",
+  "@reportDateTime": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNextNotify": "Vous recevrez une notification"
 }

@@ -1231,4 +1231,32 @@ class AppLocalizationsFr extends AppLocalizations {
   String weatherFooter(String commune, String time) {
     return '$commune, Abidjan, mis à jour $time';
   }
+
+  @override
+  String get reportCommunityTitle => 'Agir dans mon quartier';
+
+  @override
+  String get reportCommunitySubtitle =>
+      'Curages et nettoyages près de chez vous';
+
+  @override
+  String reportPlace(String commune) {
+    return '$commune, Abidjan';
+  }
+
+  @override
+  String get reportBackHome => 'Retour à l\'accueil';
+
+  @override
+  String reportPlaceDate(String commune, String date, String time) {
+    return '$commune, Abidjan, le $date à $time';
+  }
+
+  @override
+  String reportDateTime(String date, String time) {
+    return '$date à $time';
+  }
+
+  @override
+  String get reportNextNotify => 'Vous recevrez une notification';
 }
