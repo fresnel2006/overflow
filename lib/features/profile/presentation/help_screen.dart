@@ -22,78 +22,121 @@ class HelpScreen extends ConsumerWidget {
     final contacts = ref.watch(emergencyContactsProvider).value ?? defaultEmergencyContacts;
     final faq = [(l.helpQ1, l.helpA1), (l.helpQ2, l.helpA2), (l.helpQ3, l.helpA3), (l.helpQ4, l.helpA4)];
 
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          PageHeader(title: l.helpTitle, fallback: Routes.profile),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-              children: [
-                PrimaryButton(label: l.emergencyTitle, icon: LucideIcons.siren, color: AppColors.danger, onPressed: () => showEmergencySheet(context)),
-                SectionTitle(l.helpEmergency),
-                AppCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Column(
-                    children: [
-                      for (final (i, c) in contacts.indexed) ...[
-                        if (i > 0) const Divider(indent: 16, endIndent: 16),
-                        ListTile(
-                          leading: IconTile(icon: c.service.icon, color: AppColors.danger, background: AppColors.dangerSoft, size: 38, radius: 19),
-                          title: Text(c.name, style: AppText.title.copyWith(fontWeight: FontWeight.w500)),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(c.number, style: AppText.h3.copyWith(color: AppColors.danger)),
-                              const SizedBox(width: 10),
-                              const Icon(LucideIcons.phone, size: 18, color: AppColors.success),
-                            ],
-                          ),
-                          // Ouvre le composeur avec le numero.
-                          onTap: () async {
-                            final messenger = ScaffoldMessenger.of(context);
-                            final ok = await callNumber(c.number);
-                            if (!ok) messenger.showSnackBar(SnackBar(content: Text(l.emergencyCallError(c.number))));
-                          },
-                        ),
-                      ],
-                    ],
-                  ),
-                ),
-                SectionTitle(l.helpFaq),
-                AppCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Theme(
-                    data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+    return SkyBackground(
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            PageHeader(title: l.helpTitle, fallback: Routes.profile),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+                children: [
+                  PrimaryButton(label: l.emergencyTitle, icon: LucideIcons.siren, color: AppColors.danger, onPressed: () => showEmergencySheet(context)),
+                  SectionTitle(l.helpEmergency),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
                     child: Column(
                       children: [
-                        for (final (q, a) in faq)
-                          ExpansionTile(
-                            title: Text(q, style: AppText.title.copyWith(fontWeight: FontWeight.w500, fontSize: 13.5)),
-                            iconColor: AppColors.primary,
-                            collapsedIconColor: AppColors.textMuted,
-                            childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-                            children: [Text(a, style: AppText.bodyMuted)],
+                        for (final (i, c) in contacts.indexed) ...[
+                          if (i > 0) const CardDivider(),
+                          EmergencyContactRow(
+                            contact: c,
+                            showDescription: false,
+                            // Ouvre le composeur avec le numero.
+                            onCall: () async {
+                              final messenger = ScaffoldMessenger.of(context);
+                              final ok = await callNumber(c.number);
+                              if (!ok) messenger.showSnackBar(SnackBar(content: Text(l.emergencyCallError(c.number))));
+                            },
                           ),
+                        ],
                       ],
                     ),
                   ),
-                ),
-                const SizedBox(height: 20),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const OverflowLogo(size: 30),
-                    const SizedBox(width: 12),
-                    Expanded(child: Text(l.helpAbout, style: AppText.caption.copyWith(fontSize: 12))),
-                  ],
-                ),
-              ],
+                  SectionTitle(l.helpFaq),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: Column(
+                      children: [
+                        for (final (i, (q, a)) in faq.indexed) ...[
+                          if (i > 0) const CardDivider(),
+                          _Faq(question: q, answer: a, initiallyOpen: i == 0),
+                        ],
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 22),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const OverflowLogo(size: 30),
+                        const SizedBox(width: 14),
+                        Expanded(child: Text(l.helpAbout, style: AppText.bodyMuted.copyWith(fontSize: 13))),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+/// Question depliable : chevron bleu ouvert, gris ferme.
+class _Faq extends StatefulWidget {
+  const _Faq({required this.question, required this.answer, this.initiallyOpen = false});
+  final String question;
+  final String answer;
+  final bool initiallyOpen;
+
+  @override
+  State<_Faq> createState() => _FaqState();
+}
+
+class _FaqState extends State<_Faq> {
+  late var _open = widget.initiallyOpen;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Semantics(
+        button: true,
+        expanded: _open,
+        child: InkWell(
+          onTap: () => setState(() => _open = !_open),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 56),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(18, 14, 16, 14),
+              child: Row(
+                children: [
+                  Expanded(child: Text(widget.question, style: AppText.title.copyWith(fontSize: 15.5))),
+                  const SizedBox(width: 12),
+                  AnimatedRotation(
+                    turns: _open ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: Icon(LucideIcons.chevronDown, size: 20, color: _open ? AppColors.primary : AppColors.textSecondary),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+      AnimatedSize(
+        duration: const Duration(milliseconds: 200),
+        alignment: Alignment.topCenter,
+        child: _open
+            ? Padding(padding: const EdgeInsets.fromLTRB(18, 0, 18, 18), child: Text(widget.answer, style: AppText.bodyMuted.copyWith(fontSize: 15, height: 1.6)))
+            : const SizedBox(width: double.infinity),
+      ),
+    ],
+  );
 }

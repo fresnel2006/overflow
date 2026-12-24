@@ -307,9 +307,9 @@
   "settingsTestAlertSent": "Alerte de test demandée. Elle arrive dans quelques secondes.",
   "settingsData": "Données",
   "settingsDataSource": "Source des données",
-  "settingsDataMock": "Données de démonstration",
+  "settingsDataMock": "Démonstration",
   "settingsDataLive": "Serveur Overflow",
-  "settingsLanguage": "Langue",
+  "settingsLanguage": "Langue des consignes",
   "settingsLanguageValue": "Français",
   "settingsAbout": "À propos",
   "settingsVersion": "Version",
@@ -688,5 +688,10 @@
       }
     }
   },
-  "reportNextNotify": "Vous recevrez une notification"
+  "reportNextNotify": "Vous recevrez une notification",
+  "profileFamilySubtitle": "Suivre la sécurité de vos proches",
+  "settingsDisplay": "Affichage",
+  "settingsSimpleModeDesc": "Grandes images et voix, presque rien à lire",
+  "termsCredits": "Crédits",
+  "termsCreditsBody": "Photos : RyansWorld (CC BY-SA 3.0, recadrée), djebi abraham philippe (recolorée), Ariel Nathan Ada Mbita et Mat Napo (Unsplash), Fquasie et Esthee2010 (CC BY-SA 4.0, recadrées), Yannick Ikombe (CC0). Cartes : Mapbox, contributeurs OpenStreetMap."
 }

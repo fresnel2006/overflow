@@ -779,13 +779,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsDataSource => 'Source des données';
 
   @override
-  String get settingsDataMock => 'Données de démonstration';
+  String get settingsDataMock => 'Démonstration';
 
   @override
   String get settingsDataLive => 'Serveur Overflow';
 
   @override
-  String get settingsLanguage => 'Langue';
+  String get settingsLanguage => 'Langue des consignes';
 
   @override
   String get settingsLanguageValue => 'Français';
@@ -1259,4 +1259,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get reportNextNotify => 'Vous recevrez une notification';
+
+  @override
+  String get profileFamilySubtitle => 'Suivre la sécurité de vos proches';
+
+  @override
+  String get settingsDisplay => 'Affichage';
+
+  @override
+  String get settingsSimpleModeDesc =>
+      'Grandes images et voix, presque rien à lire';
+
+  @override
+  String get termsCredits => 'Crédits';
+
+  @override
+  String get termsCreditsBody =>
+      'Photos : RyansWorld (CC BY-SA 3.0, recadrée), djebi abraham philippe (recolorée), Ariel Nathan Ada Mbita et Mat Napo (Unsplash), Fquasie et Esthee2010 (CC BY-SA 4.0, recadrées), Yannick Ikombe (CC0). Cartes : Mapbox, contributeurs OpenStreetMap.';
 }

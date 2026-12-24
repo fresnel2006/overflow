@@ -7,6 +7,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
+import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/headers.dart';
 import '../../auth/presentation/auth_providers.dart';
@@ -61,30 +62,41 @@ class _PersonalInfoScreenState extends ConsumerState<PersonalInfoScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final hasPhone = ref.watch(currentUserProvider)?.phone != null;
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          PageHeader(title: l.profilePersonalInfo, fallback: Routes.profile),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-              children: [
-                IconTextField(controller: _name, label: l.authFullNameLabel, icon: LucideIcons.circleUserRound, errorText: _nameError, textCapitalization: TextCapitalization.words),
-                const SizedBox(height: 18),
-                IconTextField(controller: _email, label: l.profileEmailLabel, hint: l.profileEmailHint, icon: LucideIcons.mail, errorText: _emailError, keyboardType: TextInputType.emailAddress),
-                if (hasPhone) ...[
-                  const SizedBox(height: 18),
-                  IconTextField(controller: _phone, label: l.authPhoneLabel, icon: LucideIcons.phone, enabled: false),
-                  const SizedBox(height: 6),
-                  Text(l.profilePhoneReadonly, style: AppText.caption),
+    return SkyBackground(
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            PageHeader(title: l.profilePersonalInfo, fallback: Routes.profile),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                children: [
+                  AppCard(
+                    radius: 26,
+                    padding: const EdgeInsets.fromLTRB(20, 30, 20, 24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        IconTextField(controller: _name, label: l.authFullNameLabel, icon: LucideIcons.circleUserRound, errorText: _nameError, textCapitalization: TextCapitalization.words),
+                        const SizedBox(height: 22),
+                        IconTextField(controller: _email, label: l.profileEmailLabel, hint: l.profileEmailHint, icon: LucideIcons.mail, errorText: _emailError, keyboardType: TextInputType.emailAddress),
+                        if (hasPhone) ...[
+                          const SizedBox(height: 22),
+                          IconTextField(controller: _phone, label: l.authPhoneLabel, icon: LucideIcons.phone, enabled: false),
+                          const SizedBox(height: 10),
+                          Text(l.profilePhoneReadonly, style: AppText.bodyMuted.copyWith(fontSize: 14.5)),
+                        ],
+                        const SizedBox(height: 26),
+                        PrimaryButton(label: l.commonSave, loading: _saving, onPressed: _save),
+                      ],
+                    ),
+                  ),
                 ],
-                const SizedBox(height: 28),
-                PrimaryButton(label: l.commonSave, loading: _saving, onPressed: _save),
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

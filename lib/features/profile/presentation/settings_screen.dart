@@ -14,6 +14,7 @@ import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/headers.dart';
 import '../../alerts/presentation/alert_providers.dart';
 import '../../auth/presentation/auth_providers.dart';
+import 'profile_screen.dart' show MenuRow;
 import 'settings_providers.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -47,69 +48,85 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final notifier = ref.read(notificationPrefsProvider.notifier);
     final config = ref.watch(appConfigProvider);
 
-    return SafeArea(
-      bottom: false,
-      child: Column(
-        children: [
-          PageHeader(title: l.settingsTitle, fallback: Routes.profile),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-              children: [
-                SectionTitle(l.settingsNotifications, padding: const EdgeInsets.only(bottom: 10)),
-                AppCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Column(
-                    children: [
-                      _SwitchRow(icon: LucideIcons.bellRing, title: l.settingsPushAlerts, subtitle: l.settingsPushAlertsDesc, value: prefs.push, onChanged: (v) => notifier.update(prefs.copyWith(push: v))),
-                      const Divider(indent: 16, endIndent: 16),
-                      _SwitchRow(icon: LucideIcons.bell, title: l.settingsVigilance, subtitle: l.settingsVigilanceDesc, value: prefs.vigilance, onChanged: (v) => notifier.update(prefs.copyWith(vigilance: v))),
-                      const Divider(indent: 16, endIndent: 16),
-                      _SwitchRow(icon: LucideIcons.globe, title: l.settingsAllZones, subtitle: l.settingsAllZonesDesc, value: prefs.allCommunes, onChanged: (v) => notifier.update(prefs.copyWith(allCommunes: v))),
-                      const Divider(indent: 16, endIndent: 16),
-                      _SwitchRow(icon: LucideIcons.messageSquareText, title: l.settingsSms, subtitle: l.settingsSmsDesc, value: prefs.sms, onChanged: (v) => notifier.update(prefs.copyWith(sms: v))),
-                    ],
+    return SkyBackground(
+      child: SafeArea(
+        bottom: false,
+        child: Column(
+          children: [
+            PageHeader(title: l.settingsTitle, fallback: Routes.profile),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 28),
+                children: [
+                  SectionTitle(l.settingsNotifications, padding: const EdgeInsets.only(bottom: 14)),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Column(
+                      children: [
+                        _SwitchRow(icon: LucideIcons.bellRing, title: l.settingsPushAlerts, subtitle: l.settingsPushAlertsDesc, value: prefs.push, onChanged: (v) => notifier.update(prefs.copyWith(push: v))),
+                        const CardDivider(),
+                        _SwitchRow(icon: LucideIcons.bell, title: l.settingsVigilance, subtitle: l.settingsVigilanceDesc, value: prefs.vigilance, onChanged: (v) => notifier.update(prefs.copyWith(vigilance: v))),
+                        const CardDivider(),
+                        _SwitchRow(icon: LucideIcons.globe, title: l.settingsAllZones, subtitle: l.settingsAllZonesDesc, value: prefs.allCommunes, onChanged: (v) => notifier.update(prefs.copyWith(allCommunes: v))),
+                        const CardDivider(),
+                        _SwitchRow(icon: LucideIcons.messageSquareText, title: l.settingsSms, subtitle: l.settingsSmsDesc, value: prefs.sms, onChanged: (v) => notifier.update(prefs.copyWith(sms: v))),
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(height: 14),
-                OutlinePillButton(
-                  label: l.settingsTestAlert,
-                  loading: _testing,
-                  leading: const Icon(LucideIcons.siren, size: 18, color: AppColors.primary),
-                  onPressed: _testAlert,
-                ),
-                SectionTitle(l.settingsData),
-                AppCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Column(
-                    children: [
-                      _InfoRow(icon: LucideIcons.radio, title: l.settingsDataSource, value: config.useMocks ? l.settingsDataMock : l.settingsDataLive),
-                      const Divider(indent: 16, endIndent: 16),
-                      _InfoRow(icon: LucideIcons.globe, title: l.settingsLanguage, value: l.settingsLanguageValue),
-                    ],
+                  const SizedBox(height: 16),
+                  OutlinePillButton(
+                    label: l.settingsTestAlert,
+                    loading: _testing,
+                    leading: const Icon(LucideIcons.siren, size: 19, color: AppColors.primary),
+                    onPressed: _testAlert,
                   ),
-                ),
-                SectionTitle(l.settingsAbout),
-                AppCard(
-                  padding: const EdgeInsets.symmetric(vertical: 4),
-                  child: Column(
-                    children: [
-                      _InfoRow(icon: LucideIcons.info, title: l.settingsVersion, value: '1.0.0'),
-                      const Divider(indent: 16, endIndent: 16),
-                      InkWell(
-                        onTap: () => context.push(Routes.terms),
-                        child: _InfoRow(icon: LucideIcons.fileText, title: l.settingsTerms, value: '', chevron: true),
-                      ),
-                    ],
+                  SectionTitle(l.settingsDisplay),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: MenuRow(icon: LucideIcons.volume2, label: l.simpleModeTitle, subtitle: l.settingsSimpleModeDesc, onTap: () => context.push(Routes.simpleMode)),
                   ),
-                ),
-              ],
+                  SectionTitle(l.settingsData),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Column(
+                      children: [
+                        MenuRow(icon: LucideIcons.radio, label: l.settingsDataSource, trailing: _Value(config.useMocks ? l.settingsDataMock : l.settingsDataLive)),
+                        const CardDivider(),
+                        MenuRow(icon: LucideIcons.languages, label: l.settingsLanguage, trailing: _Value(l.settingsLanguageValue)),
+                      ],
+                    ),
+                  ),
+                  SectionTitle(l.settingsAbout),
+                  AppCard(
+                    padding: const EdgeInsets.symmetric(vertical: 5),
+                    child: Column(
+                      children: [
+                        MenuRow(icon: LucideIcons.info, label: l.settingsVersion, trailing: const _Value('1.0.0')),
+                        const CardDivider(),
+                        MenuRow(icon: LucideIcons.fileText, label: l.settingsTerms, onTap: () => context.push(Routes.terms)),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+/// Valeur grise alignee a droite d'une ligne.
+class _Value extends StatelessWidget {
+  const _Value(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.4),
+    child: Text(text, textAlign: TextAlign.end, textWidthBasis: TextWidthBasis.longestLine, style: AppText.bodyMuted.copyWith(fontSize: 14.5)),
+  );
 }
 
 class _SwitchRow extends StatelessWidget {
@@ -125,46 +142,25 @@ class _SwitchRow extends StatelessWidget {
     child: InkWell(
       onTap: () => onChanged(!value),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
+        padding: const EdgeInsets.fromLTRB(14, 11, 12, 11),
         child: Row(
           children: [
-            Icon(icon, size: 20, color: AppColors.primary),
+            IconTile.circle(icon: icon, color: AppColors.primary, background: AppColors.primarySoft, size: 44, iconSize: 21),
             const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: AppText.title.copyWith(fontWeight: FontWeight.w500)),
-                  Text(subtitle, style: AppText.caption),
+                  Text(title, style: AppText.title.copyWith(fontSize: 15.5, fontWeight: FontWeight.w500)),
+                  Text(subtitle, style: AppText.bodyMuted.copyWith(fontSize: 13)),
                 ],
               ),
             ),
+            const SizedBox(width: 8),
             Switch(value: value, onChanged: onChanged),
           ],
         ),
       ),
-    ),
-  );
-}
-
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.icon, required this.title, required this.value, this.chevron = false});
-  final IconData icon;
-  final String title;
-  final String value;
-  final bool chevron;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
-    child: Row(
-      children: [
-        Icon(icon, size: 20, color: AppColors.primary),
-        const SizedBox(width: 14),
-        Expanded(child: Text(title, style: AppText.title.copyWith(fontWeight: FontWeight.w500))),
-        Text(value, style: AppText.bodyMuted),
-        if (chevron) const Icon(LucideIcons.chevronRight, size: 18, color: AppColors.textMuted),
-      ],
     ),
   );
 }

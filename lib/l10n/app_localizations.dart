@@ -1519,7 +1519,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDataMock.
   ///
   /// In fr, this message translates to:
-  /// **'Données de démonstration'**
+  /// **'Démonstration'**
   String get settingsDataMock;
 
   /// No description provided for @settingsDataLive.
@@ -1531,7 +1531,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLanguage.
   ///
   /// In fr, this message translates to:
-  /// **'Langue'**
+  /// **'Langue des consignes'**
   String get settingsLanguage;
 
   /// No description provided for @settingsLanguageValue.
@@ -2302,6 +2302,36 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Vous recevrez une notification'**
   String get reportNextNotify;
+
+  /// No description provided for @profileFamilySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre la sécurité de vos proches'**
+  String get profileFamilySubtitle;
+
+  /// No description provided for @settingsDisplay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Affichage'**
+  String get settingsDisplay;
+
+  /// No description provided for @settingsSimpleModeDesc.
+  ///
+  /// In fr, this message translates to:
+  /// **'Grandes images et voix, presque rien à lire'**
+  String get settingsSimpleModeDesc;
+
+  /// No description provided for @termsCredits.
+  ///
+  /// In fr, this message translates to:
+  /// **'Crédits'**
+  String get termsCredits;
+
+  /// No description provided for @termsCreditsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos : RyansWorld (CC BY-SA 3.0, recadrée), djebi abraham philippe (recolorée), Ariel Nathan Ada Mbita et Mat Napo (Unsplash), Fquasie et Esthee2010 (CC BY-SA 4.0, recadrées), Yannick Ikombe (CC0). Cartes : Mapbox, contributeurs OpenStreetMap.'**
+  String get termsCreditsBody;
 }
 
 class _AppLocalizationsDelegate

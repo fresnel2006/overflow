@@ -217,7 +217,7 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
                     children: [
                       for (final (i, c) in contacts.indexed) ...[
                         if (i > 0) const CardDivider(),
-                        _ContactRow(contact: c, onCall: () => _call(c)),
+                        EmergencyContactRow(contact: c, onCall: () => _call(c)),
                       ],
                     ],
                   ),
@@ -244,10 +244,11 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
 }
 
 /// Une ligne par service : numero en grand, nom, motif, bouton vert d'appel.
-class _ContactRow extends StatelessWidget {
-  const _ContactRow({required this.contact, required this.onCall});
+class EmergencyContactRow extends StatelessWidget {
+  const EmergencyContactRow({super.key, required this.contact, required this.onCall, this.showDescription = true});
   final EmergencyContact contact;
   final VoidCallback onCall;
+  final bool showDescription;
 
   @override
   Widget build(BuildContext context) {
@@ -276,7 +277,7 @@ class _ContactRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(contact.name, style: AppText.title.copyWith(fontSize: 15)),
-                    if (contact.description != null) Text(contact.description!, style: AppText.bodyMuted.copyWith(fontSize: 12.5)),
+                    if (showDescription && contact.description != null) Text(contact.description!, style: AppText.bodyMuted.copyWith(fontSize: 12.5)),
                   ],
                 ),
               ),
