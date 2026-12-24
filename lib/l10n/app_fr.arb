@@ -718,5 +718,36 @@
         "type": "int"
       }
     }
+  },
+  "guideFrench": "Français",
+  "guideDioula": "Dioula",
+  "guideBaoule": "Baoulé",
+  "guideLangSoon": "Les consignes en dioula et en baoulé seront bientôt disponibles.",
+  "guideStep1": "Montez en hauteur",
+  "guideStep1Detail": "Rejoignez un étage ou un point élevé et restez-y jusqu'à ce que l'eau baisse.",
+  "guideStep2": "Ne traversez jamais une rue inondée",
+  "guideStep2Detail": "Trente centimètres d'eau qui coule suffisent à emporter une voiture.",
+  "guideStep3": "Coupez l'électricité et le gaz",
+  "guideStep3Detail": "Si vous pouvez le faire sans toucher l'eau, coupez le courant au compteur.",
+  "guideStep4": "Éloignez-vous des caniveaux",
+  "guideStep4Detail": "Le courant y est très fort, et les ravins et les murs fragilisés peuvent céder.",
+  "guideStep5": "Mettez les vôtres à l'abri",
+  "guideStep5Detail": "Les enfants, les personnes âgées et les documents importants passent en premier.",
+  "guideStep6": "Gardez votre téléphone chargé",
+  "guideStep6Detail": "Économisez la batterie pour appeler les secours et recevoir les alertes.",
+  "guidePrevious": "Consigne précédente",
+  "guideNext": "Consigne suivante",
+  "guidePause": "Mettre en pause",
+  "guidePlay": "Écouter",
+  "guideProgress": "Consigne {current} sur {total}",
+  "@guideProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

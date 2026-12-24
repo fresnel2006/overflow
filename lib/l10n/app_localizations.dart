@@ -2422,6 +2422,132 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{done} objets prêts sur {total}'**
   String kitProgressSemantics(int done, int total);
+
+  /// No description provided for @guideFrench.
+  ///
+  /// In fr, this message translates to:
+  /// **'Français'**
+  String get guideFrench;
+
+  /// No description provided for @guideDioula.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dioula'**
+  String get guideDioula;
+
+  /// No description provided for @guideBaoule.
+  ///
+  /// In fr, this message translates to:
+  /// **'Baoulé'**
+  String get guideBaoule;
+
+  /// No description provided for @guideLangSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les consignes en dioula et en baoulé seront bientôt disponibles.'**
+  String get guideLangSoon;
+
+  /// No description provided for @guideStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montez en hauteur'**
+  String get guideStep1;
+
+  /// No description provided for @guideStep1Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoignez un étage ou un point élevé et restez-y jusqu\'à ce que l\'eau baisse.'**
+  String get guideStep1Detail;
+
+  /// No description provided for @guideStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ne traversez jamais une rue inondée'**
+  String get guideStep2;
+
+  /// No description provided for @guideStep2Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trente centimètres d\'eau qui coule suffisent à emporter une voiture.'**
+  String get guideStep2Detail;
+
+  /// No description provided for @guideStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Coupez l\'électricité et le gaz'**
+  String get guideStep3;
+
+  /// No description provided for @guideStep3Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si vous pouvez le faire sans toucher l\'eau, coupez le courant au compteur.'**
+  String get guideStep3Detail;
+
+  /// No description provided for @guideStep4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Éloignez-vous des caniveaux'**
+  String get guideStep4;
+
+  /// No description provided for @guideStep4Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le courant y est très fort, et les ravins et les murs fragilisés peuvent céder.'**
+  String get guideStep4Detail;
+
+  /// No description provided for @guideStep5.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettez les vôtres à l\'abri'**
+  String get guideStep5;
+
+  /// No description provided for @guideStep5Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les enfants, les personnes âgées et les documents importants passent en premier.'**
+  String get guideStep5Detail;
+
+  /// No description provided for @guideStep6.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gardez votre téléphone chargé'**
+  String get guideStep6;
+
+  /// No description provided for @guideStep6Detail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Économisez la batterie pour appeler les secours et recevoir les alertes.'**
+  String get guideStep6Detail;
+
+  /// No description provided for @guidePrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consigne précédente'**
+  String get guidePrevious;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consigne suivante'**
+  String get guideNext;
+
+  /// No description provided for @guidePause.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en pause'**
+  String get guidePause;
+
+  /// No description provided for @guidePlay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter'**
+  String get guidePlay;
+
+  /// No description provided for @guideProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Consigne {current} sur {total}'**
+  String guideProgress(int current, int total);
 }
 
 class _AppLocalizationsDelegate

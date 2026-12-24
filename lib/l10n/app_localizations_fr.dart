@@ -1326,4 +1326,76 @@ class AppLocalizationsFr extends AppLocalizations {
   String kitProgressSemantics(int done, int total) {
     return '$done objets prêts sur $total';
   }
+
+  @override
+  String get guideFrench => 'Français';
+
+  @override
+  String get guideDioula => 'Dioula';
+
+  @override
+  String get guideBaoule => 'Baoulé';
+
+  @override
+  String get guideLangSoon =>
+      'Les consignes en dioula et en baoulé seront bientôt disponibles.';
+
+  @override
+  String get guideStep1 => 'Montez en hauteur';
+
+  @override
+  String get guideStep1Detail =>
+      'Rejoignez un étage ou un point élevé et restez-y jusqu\'à ce que l\'eau baisse.';
+
+  @override
+  String get guideStep2 => 'Ne traversez jamais une rue inondée';
+
+  @override
+  String get guideStep2Detail =>
+      'Trente centimètres d\'eau qui coule suffisent à emporter une voiture.';
+
+  @override
+  String get guideStep3 => 'Coupez l\'électricité et le gaz';
+
+  @override
+  String get guideStep3Detail =>
+      'Si vous pouvez le faire sans toucher l\'eau, coupez le courant au compteur.';
+
+  @override
+  String get guideStep4 => 'Éloignez-vous des caniveaux';
+
+  @override
+  String get guideStep4Detail =>
+      'Le courant y est très fort, et les ravins et les murs fragilisés peuvent céder.';
+
+  @override
+  String get guideStep5 => 'Mettez les vôtres à l\'abri';
+
+  @override
+  String get guideStep5Detail =>
+      'Les enfants, les personnes âgées et les documents importants passent en premier.';
+
+  @override
+  String get guideStep6 => 'Gardez votre téléphone chargé';
+
+  @override
+  String get guideStep6Detail =>
+      'Économisez la batterie pour appeler les secours et recevoir les alertes.';
+
+  @override
+  String get guidePrevious => 'Consigne précédente';
+
+  @override
+  String get guideNext => 'Consigne suivante';
+
+  @override
+  String get guidePause => 'Mettre en pause';
+
+  @override
+  String get guidePlay => 'Écouter';
+
+  @override
+  String guideProgress(int current, int total) {
+    return 'Consigne $current sur $total';
+  }
 }

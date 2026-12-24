@@ -29,6 +29,7 @@ import '../../features/reports/presentation/new_report_screen.dart';
 import '../../features/reports/presentation/report_detail_screen.dart';
 import '../../features/reports/presentation/report_sent_screen.dart';
 import '../../features/kit/presentation/kit_screen.dart';
+import '../../features/emergency/presentation/guide_screen.dart';
 import '../../features/reports/presentation/reports_screen.dart';
 import '../../features/water_levels/presentation/station_detail_screen.dart';
 import '../../features/water_levels/presentation/stations_screen.dart';
@@ -105,7 +106,6 @@ final List<(String, String Function(AppLocalizations))> _upcoming = [
   (Routes.safeRoute, (l) => l.routeSafeTitle),
   (Routes.shelters, (l) => l.sheltersTitle),
   (Routes.family, (l) => l.familyTitle),
-  (Routes.guide, (l) => l.guideTitle),
   (Routes.floodedStreets, (l) => l.floodedStreetsTitle),
   (Routes.checkAddress, (l) => l.checkAddressTitle),
   (Routes.myTrips, (l) => l.myTripsTitle),
@@ -212,6 +212,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/station/:id', builder: (_, s) => StationDetailScreen(stationId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/awareness/:id', builder: (_, s) => ArticleScreen(articleId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.newReport, builder: (_, _) => const NewReportScreen()),
+      GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.guide, builder: (_, _) => const GuideScreen()),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.kit, builder: (_, _) => const KitScreen()),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/report-sent/:id', builder: (_, s) => ReportSentScreen(reportId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/report/:id', builder: (_, s) => ReportDetailScreen(reportId: s.pathParameters['id']!)),
