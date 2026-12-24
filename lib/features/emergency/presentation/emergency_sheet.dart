@@ -11,6 +11,7 @@ import '../../../core/services/geocoding_service.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/buttons.dart';
 import '../../auth/presentation/auth_providers.dart';
 import '../data/emergency_repositories.dart';
@@ -134,33 +135,31 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * 0.9),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+        padding: EdgeInsets.fromLTRB(20, 0, 20, 26 + MediaQuery.paddingOf(context).bottom),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Row(
               children: [
                 Container(
-                  width: 48,
-                  height: 48,
-                  decoration: const BoxDecoration(color: AppColors.dangerSoft, shape: BoxShape.circle),
-                  child: const Icon(LucideIcons.siren, color: AppColors.danger, size: 24),
+                  width: 56,
+                  height: 56,
+                  decoration: const BoxDecoration(color: Color(0xFFFDE7E8), shape: BoxShape.circle),
+                  child: const Icon(LucideIcons.siren, color: AppColors.danger, size: 26),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(l.emergencyTitle, style: AppText.h2),
-                      Text(l.emergencySubtitle, style: AppText.caption.copyWith(fontSize: 12.5)),
+                      Text(l.emergencyTitle, style: AppText.h2.copyWith(fontSize: 23)),
+                      Text(l.emergencySubtitle, style: AppText.bodyMuted.copyWith(fontSize: 13)),
                     ],
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
-            const VoiceGuideButton(),
-            const SizedBox(height: 14),
 
             // SOS geolocalise vers les autorites.
             AnimatedSwitcher(
@@ -171,6 +170,7 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
                       label: l.emergencySendSos,
                       icon: LucideIcons.send,
                       color: AppColors.danger,
+                      height: 60,
                       loading: _sendingSos,
                       onPressed: _sendSos,
                     )
@@ -187,7 +187,7 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text(l.emergencySosSent(_receipt!.id), style: AppText.title.copyWith(color: AppColors.success)),
+                                Text(l.emergencySosSent(_receipt!.id), style: AppText.title.copyWith(color: AppColors.successText)),
                                 const SizedBox(height: 2),
                                 Text(l.emergencySosSentDetail, style: AppText.caption.copyWith(color: AppColors.textPrimary)),
                               ],
@@ -197,19 +197,39 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
                       ),
                     ),
             ),
-            const SizedBox(height: 6),
-            Text(l.emergencySosHint, textAlign: TextAlign.center, style: AppText.caption.copyWith(fontSize: 11)),
+            const SizedBox(height: 7),
+            Text(l.emergencySosHint, textAlign: TextAlign.center, style: AppText.bodyMuted.copyWith(fontSize: 12.5)),
+            const SizedBox(height: 14),
+            const VoiceGuideButton(),
 
-            const SizedBox(height: 18),
+            const SizedBox(height: 20),
             Text(l.emergencyCallTitle, style: AppText.h3),
             const SizedBox(height: 10),
-            for (final c in contacts) ...[_ContactRow(contact: c, onCall: () => _call(c)), const SizedBox(height: 10)],
+            DecoratedBox(
+              decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(AppRadius.lg), boxShadow: AppShadows.card),
+              child: Material(
+                type: MaterialType.transparency,
+                borderRadius: BorderRadius.circular(AppRadius.lg),
+                clipBehavior: Clip.antiAlias,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Column(
+                    children: [
+                      for (final (i, c) in contacts.indexed) ...[
+                        if (i > 0) const CardDivider(),
+                        _ContactRow(contact: c, onCall: () => _call(c)),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+            ),
 
-            const SizedBox(height: 4),
+            const SizedBox(height: 14),
             OutlinePillButton(
               label: l.emergencyShareSms,
               loading: _sharing,
-              leading: const Icon(LucideIcons.messageSquareShare, size: 18, color: AppColors.primary),
+              leading: const Icon(LucideIcons.messageSquareShare, size: 19, color: AppColors.primary),
               onPressed: _shareBySms,
             ),
             if (_error != null) ...[
@@ -223,6 +243,7 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
   }
 }
 
+/// Une ligne par service : numero en grand, nom, motif, bouton vert d'appel.
 class _ContactRow extends StatelessWidget {
   const _ContactRow({required this.contact, required this.onCall});
   final EmergencyContact contact;
@@ -235,43 +256,42 @@ class _ContactRow extends StatelessWidget {
       button: true,
       label: l.emergencyCallSemantics(contact.name, contact.number),
       excludeSemantics: true,
-      child: Material(
-        color: AppColors.surfaceMuted,
-        borderRadius: BorderRadius.circular(AppRadius.md),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          onTap: onCall,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-            child: Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: const BoxDecoration(color: AppColors.dangerSoft, shape: BoxShape.circle),
-                  child: Icon(contact.service.icon, size: 20, color: AppColors.danger),
+      child: InkWell(
+        onTap: onCall,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 11, 14, 11),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 50,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Text(contact.number, style: AppText.h2.copyWith(fontSize: 24, fontFeatures: const [FontFeature.tabularFigures()])),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(contact.name, style: AppText.title.copyWith(fontSize: 13.5)),
-                      if (contact.description != null) Text(contact.description!, style: AppText.caption, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    ],
-                  ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(contact.name, style: AppText.title.copyWith(fontSize: 15)),
+                    if (contact.description != null) Text(contact.description!, style: AppText.bodyMuted.copyWith(fontSize: 12.5)),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                Text(contact.number, style: AppText.h3.copyWith(color: AppColors.danger)),
-                const SizedBox(width: 10),
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: const BoxDecoration(color: AppColors.success, shape: BoxShape.circle),
-                  child: const Icon(LucideIcons.phone, size: 19, color: Colors.white),
+              ),
+              const SizedBox(width: 12),
+              Container(
+                width: 46,
+                height: 46,
+                decoration: BoxDecoration(
+                  color: AppColors.success,
+                  shape: BoxShape.circle,
+                  boxShadow: [BoxShadow(color: AppColors.success.withValues(alpha: 0.6), offset: const Offset(0, 8), blurRadius: 16, spreadRadius: -6)],
                 ),
-              ],
-            ),
+                child: const Icon(LucideIcons.phone, size: 21, color: Colors.white),
+              ),
+            ],
           ),
         ),
       ),

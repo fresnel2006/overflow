@@ -64,9 +64,9 @@ class VoiceGuideButton extends ConsumerWidget {
     final speaking = ref.watch(voiceGuideProvider);
     return Material(
       color: AppColors.primary.withValues(alpha: 0.08),
-      borderRadius: BorderRadius.circular(AppRadius.md),
+      borderRadius: BorderRadius.circular(14),
       child: InkWell(
-        borderRadius: BorderRadius.circular(AppRadius.md),
+        borderRadius: BorderRadius.circular(14),
         onTap: () async {
           final voice = ref.read(voiceGuideProvider.notifier);
           if (speaking) return voice.stop();

@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/headers.dart';
+import '../../../core/widgets/water_waves.dart';
 import '../../alerts/domain/flood_alert.dart';
 import '../../alerts/presentation/alert_providers.dart';
 import '../../auth/presentation/auth_providers.dart';
@@ -116,97 +117,171 @@ class _AssistantScreenState extends ConsumerState<AssistantScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final connected = ref.watch(assistantRepositoryProvider).isConnectedToAi;
-    final suggestions = [if (widget.alertId != null) l.assistantSuggestExplain, l.assistantSuggest1, l.assistantSuggest2, l.assistantSuggest3];
+    final asked = {for (final m in _messages) if (m.role == ChatRole.user) m.text};
+    final suggestions = [
+      if (widget.alertId != null) l.assistantSuggestExplain,
+      l.assistantSuggest1,
+      l.assistantSuggest2,
+      l.assistantSuggest3,
+    ].where((s) => !asked.contains(s)).take(_messages.isEmpty ? 4 : 2).toList();
+    final bottom = MediaQuery.paddingOf(context).bottom;
 
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            PageHeader(
-              title: l.assistantTitle,
-              trailing: Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Tooltip(
-                  message: connected ? l.assistantSubtitleAi : l.assistantSubtitleOffline,
-                  child: Icon(connected ? LucideIcons.sparkles : LucideIcons.wifiOff, size: 20, color: connected ? AppColors.primary : AppColors.textMuted),
+      body: SkyBackground(
+        child: SafeArea(
+          bottom: false,
+          child: Column(
+            children: [
+              PageHeader(
+                title: l.assistantTitle,
+                subtitle: Text(connected ? l.assistantSubtitleAi : l.assistantSubtitleOffline, style: AppText.bodyMuted.copyWith(fontSize: 13)),
+                trailing: Padding(
+                  padding: const EdgeInsets.only(right: 12),
+                  child: Tooltip(
+                    message: connected ? l.assistantSubtitleAi : l.assistantSubtitleOffline,
+                    child: Icon(connected ? LucideIcons.sparkles : LucideIcons.wifiOff, size: 20, color: connected ? AppColors.primary : AppColors.textSecondary),
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
-              child: Align(alignment: Alignment.centerLeft, child: Text(connected ? l.assistantSubtitleAi : l.assistantSubtitleOffline, style: AppText.caption)),
-            ),
-            Expanded(
-              child: ListView(
-                controller: _scroll,
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                children: [
-                  _Bubble(message: ChatMessage(role: ChatRole.assistant, text: l.assistantWelcome, time: DateTime.now())),
-                  for (final m in _messages)
-                    _Bubble(message: m, onRetry: m.failed ? () => _send(m.text, retry: true) : null, errorText: l.assistantError),
-                  if (_thinking) const _Typing(),
-                  if (_messages.isEmpty && !_thinking) ...[
-                    const SizedBox(height: 8),
-                    Wrap(
+              Expanded(
+                child: ListView(
+                  controller: _scroll,
+                  padding: const EdgeInsets.fromLTRB(16, 6, 16, 18),
+                  children: [
+                    _Bubble(message: ChatMessage(role: ChatRole.assistant, text: l.assistantWelcome, time: DateTime.now())),
+                    for (final m in _messages)
+                      _Bubble(message: m, onRetry: m.failed ? () => _send(m.text, retry: true) : null, errorText: l.assistantError),
+                    if (_thinking) const _Typing(),
+                  ],
+                ),
+              ),
+              if (!_thinking && suggestions.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
                       spacing: 8,
                       runSpacing: 8,
+                      children: [for (final s in suggestions) _Suggestion(label: s, onTap: () => _send(s))],
+                    ),
+                  ),
+                ),
+              // Saisie posee dans l'eau, avec le rappel que l'assistant ne remplace pas les autorites.
+              WaterWaves(
+                height: 150 + bottom,
+                crest: 40,
+                padding: EdgeInsets.fromLTRB(16, 0, 16, 14 + bottom),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Row(
                       children: [
-                        for (final s in suggestions)
-                          ActionChip(
-                            label: Text(s, style: AppText.label.copyWith(color: AppColors.primary, fontWeight: FontWeight.w500)),
-                            backgroundColor: AppColors.surface,
-                            side: const BorderSide(color: AppColors.border),
-                            shape: const StadiumBorder(),
-                            onPressed: () => _send(s),
+                        Expanded(
+                          child: TextField(
+                            controller: _input,
+                            minLines: 1,
+                            maxLines: 3,
+                            textCapitalization: TextCapitalization.sentences,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: _send,
+                            style: AppText.body.copyWith(fontSize: 14.5),
+                            decoration: InputDecoration(
+                              hintText: l.assistantInputHint,
+                              hintStyle: AppText.body.copyWith(fontSize: 14.5, color: AppColors.textSecondary),
+                              fillColor: AppColors.surface,
+                              contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(26), borderSide: BorderSide.none),
+                              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(26), borderSide: BorderSide.none),
+                              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(26), borderSide: const BorderSide(color: AppColors.primary)),
+                            ),
                           ),
+                        ),
+                        const SizedBox(width: 9),
+                        _SendButton(
+                          tooltip: l.assistantSend,
+                          onPressed: _input.text.trim().isEmpty || _thinking ? null : () => _send(_input.text),
+                        ),
                       ],
                     ),
+                    const SizedBox(height: 10),
+                    Text(l.assistantDisclaimer, textAlign: TextAlign.center, style: AppText.caption.copyWith(fontSize: 11.5, color: AppColors.waterCrest)),
                   ],
-                ],
+                ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
-              child: Text(l.assistantDisclaimer, textAlign: TextAlign.center, style: AppText.caption.copyWith(fontSize: 10.5)),
-            ),
-            Container(
-              padding: const EdgeInsets.fromLTRB(16, 8, 10, 10),
-              decoration: const BoxDecoration(color: AppColors.surface, border: Border(top: BorderSide(color: AppColors.divider))),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _input,
-                      minLines: 1,
-                      maxLines: 4,
-                      textCapitalization: TextCapitalization.sentences,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: _send,
-                      decoration: InputDecoration(
-                        hintText: l.assistantInputHint,
-                        fillColor: AppColors.surfaceMuted,
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
-                        enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide.none),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: AppColors.primary)),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  IconButton.filled(
-                    tooltip: l.assistantSend,
-                    onPressed: _input.text.trim().isEmpty || _thinking ? null : () => _send(_input.text),
-                    style: IconButton.styleFrom(backgroundColor: AppColors.primary, disabledBackgroundColor: AppColors.border),
-                    icon: const Icon(LucideIcons.send, size: 19, color: Colors.white),
-                  ),
-                ],
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
+}
+
+class _Suggestion extends StatelessWidget {
+  const _Suggestion({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: AppColors.surface,
+    shape: const StadiumBorder(side: BorderSide(color: AppColors.border)),
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 42),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          child: Text(label, style: AppText.label.copyWith(fontSize: 13, color: AppColors.primary, fontWeight: FontWeight.w500)),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Bouton rond d'envoi, bleu en degrade ; voile quand il n'y a rien a envoyer.
+class _SendButton extends StatelessWidget {
+  const _SendButton({required this.tooltip, required this.onPressed});
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+    message: tooltip,
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: onPressed == null
+            ? null
+            : const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF2F8DE4), Color(0xFF1868C4)]),
+        color: onPressed == null ? Colors.white.withValues(alpha: 0.22) : null,
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onPressed,
+          child: const SizedBox(width: 52, height: 52, child: Icon(LucideIcons.send, size: 21, color: Colors.white)),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Logo de l'assistant dans un cercle blanc.
+class _Avatar extends StatelessWidget {
+  const _Avatar();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 38,
+    height: 38,
+    alignment: Alignment.center,
+    decoration: const BoxDecoration(color: AppColors.surface, shape: BoxShape.circle, boxShadow: AppShadows.soft),
+    child: const OverflowLogo(size: 26),
+  );
 }
 
 class _Bubble extends StatelessWidget {
@@ -219,7 +294,7 @@ class _Bubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final mine = message.role == ChatRole.user;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 16),
       child: Column(
         crossAxisAlignment: mine ? CrossAxisAlignment.end : CrossAxisAlignment.start,
         children: [
@@ -227,22 +302,25 @@ class _Bubble extends StatelessWidget {
             mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              if (!mine) ...[const OverflowLogo(size: 26), const SizedBox(width: 8)],
+              if (!mine) ...[const _Avatar(), const SizedBox(width: 9)],
               Flexible(
                 child: Container(
-                  constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.78),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+                  constraints: BoxConstraints(maxWidth: mine ? 290 : 300),
+                  padding: mine ? const EdgeInsets.symmetric(horizontal: 17, vertical: 13) : const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                   decoration: BoxDecoration(
-                    color: mine ? AppColors.primary : AppColors.surface,
+                    color: mine ? null : AppColors.surface,
+                    gradient: mine ? const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: AppColors.primaryButton) : null,
                     borderRadius: BorderRadius.only(
-                      topLeft: const Radius.circular(18),
-                      topRight: const Radius.circular(18),
-                      bottomLeft: Radius.circular(mine ? 18 : 4),
-                      bottomRight: Radius.circular(mine ? 4 : 18),
+                      topLeft: const Radius.circular(22),
+                      topRight: const Radius.circular(22),
+                      bottomLeft: Radius.circular(mine ? 22 : 6),
+                      bottomRight: Radius.circular(mine ? 6 : 22),
                     ),
-                    boxShadow: mine ? null : AppShadows.soft,
+                    boxShadow: mine ? null : AppShadows.card,
                   ),
-                  child: SelectableText(message.text, style: AppText.body.copyWith(color: mine ? Colors.white : AppColors.textPrimary, fontSize: 13.5)),
+                  child: mine
+                      ? SelectableText(message.text, style: AppText.body.copyWith(color: Colors.white, fontSize: 14.5, fontWeight: FontWeight.w500, height: 1.45))
+                      : _RichReply(text: message.text),
                 ),
               ),
             ],
@@ -253,6 +331,46 @@ class _Bubble extends StatelessWidget {
               icon: const Icon(LucideIcons.refreshCw, size: 14, color: AppColors.danger),
               label: Text(errorText ?? '', style: AppText.caption.copyWith(color: AppColors.danger)),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Reponse de l'assistant : les lignes en liste ("- ", "* ", "• ") deviennent des coches vertes.
+class _RichReply extends StatelessWidget {
+  const _RichReply({required this.text});
+  final String text;
+
+  static final _bullet = RegExp(r'^\s*(?:[-*\u2022]|\d+[.)])\s+');
+
+  @override
+  Widget build(BuildContext context) {
+    final style = AppText.body.copyWith(fontSize: 14.5, height: 1.55);
+    final lines = text.split('\n').where((e) => e.trim().isNotEmpty).toList();
+    if (!lines.any(_bullet.hasMatch)) return SelectableText(text, style: style);
+    return SelectionArea(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, line) in lines.indexed)
+            if (_bullet.hasMatch(line))
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Padding(padding: EdgeInsets.only(top: 3), child: Icon(LucideIcons.check, size: 17, color: AppColors.success)),
+                    const SizedBox(width: 9),
+                    Expanded(child: Text(line.replaceFirst(_bullet, '').replaceAll('**', ''), style: style)),
+                  ],
+                ),
+              )
+            else
+              Padding(
+                padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+                child: Text(line.replaceAll('**', ''), style: style),
+              ),
         ],
       ),
     );
@@ -278,8 +396,8 @@ class _TypingState extends State<_Typing> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      const OverflowLogo(size: 26),
-      const SizedBox(width: 8),
+      const _Avatar(),
+      const SizedBox(width: 9),
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(18), boxShadow: AppShadows.soft),
