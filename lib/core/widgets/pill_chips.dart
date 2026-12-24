@@ -24,11 +24,15 @@ class PillChips<T> extends StatelessWidget {
     ];
     if (!scrollable) return Padding(padding: padding, child: Wrap(runSpacing: 8, children: chips));
     // Assez haut pour l'ombre des pilules et une police agrandie.
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      padding: padding,
-      clipBehavior: Clip.none,
-      child: Row(children: chips),
+    // Toujours cale a gauche, meme quand les pilules tiennent sur une ligne.
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: padding,
+        clipBehavior: Clip.none,
+        child: Row(children: chips),
+      ),
     );
   }
 }

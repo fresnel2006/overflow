@@ -120,7 +120,7 @@
     }
   },
   "stationsTitle": "Stations de mesure",
-  "stationsSearchHint": "Rechercher une station ou une commune",
+  "stationsSearchHint": "Station ou commune",
   "stationsFilterAll": "Toutes",
   "stationsFilterMyZone": "Ma zone",
   "stationsEmpty": "Aucune station ne correspond à votre recherche.",
@@ -579,5 +579,57 @@
   },
   "alertStreetThanks": "Merci, votre réponse aide vos voisins.",
   "commonYes": "Oui",
-  "commonNo": "Non"
+  "commonNo": "Non",
+  "stationsGroupDanger": "En danger",
+  "stationsGroupVigilance": "En vigilance",
+  "stationsGroupNormal": "Niveau normal",
+  "stationsAllMeasuredAt": "Toutes les mesures datent de {time}.",
+  "@stationsAllMeasuredAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "stationTrendTitle": "Niveau d'eau {trend}",
+  "@stationTrendTitle": {
+    "placeholders": {
+      "trend": {
+        "type": "String"
+      }
+    }
+  },
+  "stationBeforeDanger": "{cm} cm avant le seuil de danger",
+  "@stationBeforeDanger": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "stationBeforeVigilance": "{cm} cm avant le seuil de vigilance",
+  "@stationBeforeVigilance": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "stationVigilanceLabel": "Vigilance {cm} cm",
+  "@stationVigilanceLabel": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  },
+  "stationChartNow": "Maint.",
+  "stationChartSemantics": "Courbe du niveau d'eau sur 24 heures, dernière mesure {cm} cm",
+  "@stationChartSemantics": {
+    "placeholders": {
+      "cm": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -336,7 +336,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stationsTitle => 'Stations de mesure';
 
   @override
-  String get stationsSearchHint => 'Rechercher une station ou une commune';
+  String get stationsSearchHint => 'Station ou commune';
 
   @override
   String get stationsFilterAll => 'Toutes';
@@ -1176,4 +1176,46 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get commonNo => 'Non';
+
+  @override
+  String get stationsGroupDanger => 'En danger';
+
+  @override
+  String get stationsGroupVigilance => 'En vigilance';
+
+  @override
+  String get stationsGroupNormal => 'Niveau normal';
+
+  @override
+  String stationsAllMeasuredAt(String time) {
+    return 'Toutes les mesures datent de $time.';
+  }
+
+  @override
+  String stationTrendTitle(String trend) {
+    return 'Niveau d\'eau $trend';
+  }
+
+  @override
+  String stationBeforeDanger(int cm) {
+    return '$cm cm avant le seuil de danger';
+  }
+
+  @override
+  String stationBeforeVigilance(int cm) {
+    return '$cm cm avant le seuil de vigilance';
+  }
+
+  @override
+  String stationVigilanceLabel(int cm) {
+    return 'Vigilance $cm cm';
+  }
+
+  @override
+  String get stationChartNow => 'Maint.';
+
+  @override
+  String stationChartSemantics(int cm) {
+    return 'Courbe du niveau d\'eau sur 24 heures, dernière mesure $cm cm';
+  }
 }

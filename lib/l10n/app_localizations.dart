@@ -691,7 +691,7 @@ abstract class AppLocalizations {
   /// No description provided for @stationsSearchHint.
   ///
   /// In fr, this message translates to:
-  /// **'Rechercher une station ou une commune'**
+  /// **'Station ou commune'**
   String get stationsSearchHint;
 
   /// No description provided for @stationsFilterAll.
@@ -2182,6 +2182,66 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Non'**
   String get commonNo;
+
+  /// No description provided for @stationsGroupDanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'En danger'**
+  String get stationsGroupDanger;
+
+  /// No description provided for @stationsGroupVigilance.
+  ///
+  /// In fr, this message translates to:
+  /// **'En vigilance'**
+  String get stationsGroupVigilance;
+
+  /// No description provided for @stationsGroupNormal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Niveau normal'**
+  String get stationsGroupNormal;
+
+  /// No description provided for @stationsAllMeasuredAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les mesures datent de {time}.'**
+  String stationsAllMeasuredAt(String time);
+
+  /// No description provided for @stationTrendTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Niveau d\'eau {trend}'**
+  String stationTrendTitle(String trend);
+
+  /// No description provided for @stationBeforeDanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'{cm} cm avant le seuil de danger'**
+  String stationBeforeDanger(int cm);
+
+  /// No description provided for @stationBeforeVigilance.
+  ///
+  /// In fr, this message translates to:
+  /// **'{cm} cm avant le seuil de vigilance'**
+  String stationBeforeVigilance(int cm);
+
+  /// No description provided for @stationVigilanceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vigilance {cm} cm'**
+  String stationVigilanceLabel(int cm);
+
+  /// No description provided for @stationChartNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Maint.'**
+  String get stationChartNow;
+
+  /// No description provided for @stationChartSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'Courbe du niveau d\'eau sur 24 heures, dernière mesure {cm} cm'**
+  String stationChartSemantics(int cm);
 }
 
 class _AppLocalizationsDelegate
