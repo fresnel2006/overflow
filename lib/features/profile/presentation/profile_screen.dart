@@ -12,6 +12,7 @@ import '../../../core/utils/formatters.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/water_waves.dart';
 import '../../auth/presentation/auth_providers.dart';
+import '../../family/presentation/family_providers.dart';
 
 /// Mon profil (maquette 30) : photo du Plateau en tete, carte d'identite, menu en icones rondes.
 class ProfileScreen extends ConsumerWidget {
@@ -39,6 +40,7 @@ class ProfileScreen extends ConsumerWidget {
     final user = ref.watch(currentUserProvider);
     if (user == null) return const SizedBox.shrink();
     final top = MediaQuery.paddingOf(context).top;
+    final relatives = ref.watch(relativesProvider).value?.where((r) => !r.pending).length;
     final place = user.commune == null ? l.profileNoZone : l.reportPlace(user.commune!);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -143,7 +145,7 @@ class ProfileScreen extends ConsumerWidget {
                           const CardDivider(),
                           MenuRow(icon: LucideIcons.mapPin, label: l.profileZone, subtitle: place, onTap: () => context.go(Routes.zone)),
                           const CardDivider(),
-                          MenuRow(icon: LucideIcons.users, label: l.familyTitle, subtitle: l.profileFamilySubtitle, onTap: () => context.push(Routes.family)),
+                          MenuRow(icon: LucideIcons.users, label: l.familyTitle, subtitle: relatives == null ? l.profileFamilySubtitle : l.profileFamilyCount(relatives), onTap: () => context.push(Routes.family)),
                           const CardDivider(),
                           MenuRow(icon: LucideIcons.slidersHorizontal, label: l.profileSettings, onTap: () => context.go(Routes.settings)),
                           const CardDivider(),

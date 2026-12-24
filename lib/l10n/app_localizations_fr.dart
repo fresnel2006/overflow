@@ -1398,4 +1398,287 @@ class AppLocalizationsFr extends AppLocalizations {
   String guideProgress(int current, int total) {
     return 'Consigne $current sur $total';
   }
+
+  @override
+  String get routeMyPosition => 'Ma position';
+
+  @override
+  String get routeLocating => 'Recherche de votre position…';
+
+  @override
+  String get routeComputing => 'Calcul d\'un trajet sans eau…';
+
+  @override
+  String get routeFrom => 'Départ';
+
+  @override
+  String get routeTo => 'Arrivée';
+
+  @override
+  String get routeChange => 'Changer';
+
+  @override
+  String get routeSearchHint => 'Rue, quartier ou lieu';
+
+  @override
+  String get routeNoResult => 'Aucune adresse trouvée.';
+
+  @override
+  String get routeWhereTo => 'Où allez-vous ?';
+
+  @override
+  String get routeWhereToHint =>
+      'Nous calculons un trajet qui évite les rues inondées.';
+
+  @override
+  String get routePickTo => 'Choisir l\'arrivée';
+
+  @override
+  String get routeNoFlood => 'Aucune rue inondée';
+
+  @override
+  String get routeNearFlood => 'Passe près d\'une zone inondée';
+
+  @override
+  String routeTitleVia(String via) {
+    return 'Passez par $via';
+  }
+
+  @override
+  String routeTitleTo(String place) {
+    return 'Vers $place';
+  }
+
+  @override
+  String routeFacts(int minutes, String km, String time) {
+    return '$minutes min, $km km, vérifié à $time';
+  }
+
+  @override
+  String routeAvoided(String zone) {
+    return '$zone évitée';
+  }
+
+  @override
+  String routeLevelTrend(String level, String trend) {
+    String _temp0 = intl.Intl.selectLogic(trend, {
+      'rising': 'et ça monte.',
+      'falling': 'et ça baisse.',
+      'other': 'stable.',
+    });
+    return '$level, $_temp0';
+  }
+
+  @override
+  String routeDetour(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Détour de $minutes minutes.',
+      one: 'Détour d\'une minute.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get routeStart => 'Démarrer';
+
+  @override
+  String get routeSave => 'Enregistrer dans mes trajets';
+
+  @override
+  String get routeSaved =>
+      'Trajet enregistré. Nous vous préviendrons si l\'eau le coupe.';
+
+  @override
+  String get routeAlreadySaved => 'Ce trajet est déjà enregistré.';
+
+  @override
+  String get routeOpenError =>
+      'Impossible d\'ouvrir la navigation sur ce téléphone.';
+
+  @override
+  String get routeNotFound =>
+      'Aucun trajet sans eau n\'a été trouvé. Restez où vous êtes en hauteur ou rejoignez un lieu sûr.';
+
+  @override
+  String get sheltersNearYou => 'Lieux sûrs autour de vous';
+
+  @override
+  String get sheltersSubtitle =>
+      'Des points hauts où attendre que l\'eau baisse.';
+
+  @override
+  String get sheltersEmpty => 'Aucun lieu sûr recensé près de vous.';
+
+  @override
+  String sheltersWalk(String distance, int minutes) {
+    return '$distance, $minutes min à pied';
+  }
+
+  @override
+  String get sheltersGoNearest => 'Aller au plus proche';
+
+  @override
+  String get sheltersImSafe => 'J\'y suis, prévenir mes proches';
+
+  @override
+  String get familyAdd => 'Ajouter un proche';
+
+  @override
+  String get familySafeQuestion => 'Tout va bien de votre côté ?';
+
+  @override
+  String familySafeHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prévenez vos $count proches d\'un seul geste.',
+      one: 'Prévenez votre proche d\'un seul geste.',
+      zero: 'Prévenez vos proches d\'un seul geste.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get familyImSafe => 'Je suis en sécurité';
+
+  @override
+  String get familyWhere => 'Où en sont-ils ?';
+
+  @override
+  String familyStatusSafe(String time) {
+    return 'En sécurité, $time';
+  }
+
+  @override
+  String familyStatusHelp(String time) {
+    return 'Demande de l\'aide, $time';
+  }
+
+  @override
+  String get familyNoAnswer => 'Pas encore de réponse';
+
+  @override
+  String get familyPending => 'Invitation envoyée';
+
+  @override
+  String get familyEmpty =>
+      'Ajoutez vos proches pour les prévenir en un geste et voir le niveau de leur zone.';
+
+  @override
+  String get familyNeedHelp => 'J\'ai besoin d\'aide';
+
+  @override
+  String get familyPrivacy =>
+      'Chaque proche doit accepter votre invitation. Vous voyez le niveau de sa zone, jamais sa position exacte.';
+
+  @override
+  String get familySafeSent => 'Vos proches savent que vous êtes en sécurité.';
+
+  @override
+  String get familyHelpSent =>
+      'Vos proches ont été prévenus que vous avez besoin d\'aide.';
+
+  @override
+  String familyCall(String name) {
+    return 'Appeler $name';
+  }
+
+  @override
+  String get familyInviteHint =>
+      'Il recevra un SMS pour accepter de partager le niveau de sa zone.';
+
+  @override
+  String get familyInviteName => 'Nom';
+
+  @override
+  String get familyInviteSend => 'Envoyer l\'invitation';
+
+  @override
+  String get familyInviteSent => 'Invitation envoyée.';
+
+  @override
+  String get familyInviteInvalid => 'Indiquez un nom et un numéro valide.';
+
+  @override
+  String profileFamilyCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personnes suivies',
+      one: '1 personne suivie',
+      zero: 'Aucun proche suivi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sosSentTitle => 'SOS envoyé';
+
+  @override
+  String sosSentAt(String time) {
+    return 'à $time';
+  }
+
+  @override
+  String sosSentPlaceAt(String place, String time) {
+    return '$place, à $time';
+  }
+
+  @override
+  String get sosStepSent => 'Envoyé';
+
+  @override
+  String get sosStepReceived => 'Reçu par les autorités';
+
+  @override
+  String get sosStepTeam => 'Équipe prévenue';
+
+  @override
+  String get sosStepTeamHint => 'Vous serez averti ici';
+
+  @override
+  String get sosCall180 => 'Appeler aussi le 180';
+
+  @override
+  String get sosBeFound => 'Pour être repéré plus vite';
+
+  @override
+  String get sosLight => 'Lampe';
+
+  @override
+  String get sosSiren => 'Sirène';
+
+  @override
+  String get sosSirenStop => 'Arrêter';
+
+  @override
+  String get sosSirenText => 'Au secours ! Je suis ici !';
+
+  @override
+  String get sosBattery => 'Batterie';
+
+  @override
+  String get sosBatteryTitle => 'Économiser la batterie';
+
+  @override
+  String get sosBatteryTip1 => 'Baissez la luminosité de l\'écran.';
+
+  @override
+  String get sosBatteryTip2 => 'Activez le mode économie d\'énergie.';
+
+  @override
+  String get sosBatteryTip3 =>
+      'Fermez les applications inutiles, gardez Overflow ouverte.';
+
+  @override
+  String get sosBatteryTip4 =>
+      'N\'appelez que les secours et vos proches, en appels courts.';
+
+  @override
+  String get sosLightClose => 'Touchez l\'écran pour éteindre la lampe.';
+
+  @override
+  String get sosOutOfDanger => 'Je suis hors de danger';
 }

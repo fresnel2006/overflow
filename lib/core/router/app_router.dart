@@ -29,6 +29,10 @@ import '../../features/reports/presentation/new_report_screen.dart';
 import '../../features/reports/presentation/report_detail_screen.dart';
 import '../../features/reports/presentation/report_sent_screen.dart';
 import '../../features/kit/presentation/kit_screen.dart';
+import '../../features/family/presentation/family_screen.dart';
+import '../../features/emergency/presentation/sos_sent_screen.dart';
+import '../../features/safe_route/presentation/safe_route_screen.dart';
+import '../../features/shelters/presentation/shelters_screen.dart';
 import '../../features/emergency/presentation/guide_screen.dart';
 import '../../features/reports/presentation/reports_screen.dart';
 import '../../features/water_levels/presentation/station_detail_screen.dart';
@@ -83,6 +87,7 @@ abstract final class Routes {
   static const afterFlood = '/after-flood';
   static const community = '/community';
   static const simpleMode = '/simple';
+  static const sosSent = '/sos-sent';
 
   static String station(String id) => '/station/$id';
   static String alert(String id) => '/alert/$id';
@@ -95,6 +100,15 @@ abstract final class Routes {
   static String assistant({String? alertId, String? question}) =>
       Uri(path: assistantPath, queryParameters: {'alert': ?alertId, 'q': ?question}).toString();
   static String safeRouteAvoiding(String zoneId) => '$safeRoute?avoid=$zoneId';
+  static String safeRouteTo({required double lat, required double lon, required String name, double? fromLat, double? fromLon, String? fromName}) => Uri(
+    path: safeRoute,
+    queryParameters: {
+      'to': '$lat,$lon',
+      'toName': name,
+      if (fromLat != null && fromLon != null) 'from': '$fromLat,$fromLon',
+      'fromName': ?fromName,
+    },
+  ).toString();
   static String twin({String? site, String? station}) =>
       Uri(path: twinPath, queryParameters: {'site': ?site, 'station': ?station}).toString();
 }
@@ -103,9 +117,6 @@ final rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Fonctions en preparation : leur ecran arrive dans un prochain lot.
 final List<(String, String Function(AppLocalizations))> _upcoming = [
-  (Routes.safeRoute, (l) => l.routeSafeTitle),
-  (Routes.shelters, (l) => l.sheltersTitle),
-  (Routes.family, (l) => l.familyTitle),
   (Routes.floodedStreets, (l) => l.floodedStreetsTitle),
   (Routes.checkAddress, (l) => l.checkAddressTitle),
   (Routes.myTrips, (l) => l.myTripsTitle),
@@ -212,6 +223,26 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/station/:id', builder: (_, s) => StationDetailScreen(stationId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/awareness/:id', builder: (_, s) => ArticleScreen(articleId: s.pathParameters['id']!)),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.newReport, builder: (_, _) => const NewReportScreen()),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: Routes.safeRoute,
+        builder: (_, s) {
+          final q = s.uri.queryParameters;
+          return SafeRouteScreen(
+            from: parseNamedPoint(q['from'], q['fromName']),
+            to: parseNamedPoint(q['to'], q['toName']),
+            avoidZoneId: q['avoid'],
+          );
+        },
+      ),
+      GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.family, builder: (_, _) => const FamilyScreen()),
+      GoRoute(
+        parentNavigatorKey: rootNavigatorKey,
+        path: Routes.sosSent,
+        redirect: (_, s) => s.extra is SosSentArgs ? null : Routes.home,
+        builder: (_, s) => SosSentScreen(args: s.extra! as SosSentArgs),
+      ),
+      GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.shelters, builder: (_, _) => const SheltersScreen()),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.guide, builder: (_, _) => const GuideScreen()),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: Routes.kit, builder: (_, _) => const KitScreen()),
       GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/report-sent/:id', builder: (_, s) => ReportSentScreen(reportId: s.pathParameters['id']!)),

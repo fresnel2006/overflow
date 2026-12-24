@@ -24,6 +24,7 @@ import '../../water_levels/domain/station.dart';
 import '../../water_levels/presentation/station_providers.dart';
 import '../domain/risk_zone.dart';
 import 'zone_providers.dart';
+import 'map_markers.dart';
 import 'zone_sheet.dart';
 
 /// Carte des zones a risque et des capteurs (maquette 7).
@@ -262,7 +263,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                       alignment: Alignment.topCenter,
                       child: _ZonePin(color: z.risk.color, label: z.name, onTap: () => _openZone(z)),
                     ),
-                  if (_me != null) Marker(point: LatLng(_me!.lat, _me!.lon), width: 22, height: 22, child: const _MeDot()),
+                  if (_me != null) Marker(point: LatLng(_me!.lat, _me!.lon), width: 22, height: 22, child: const MyLocationDot()),
                 ],
               ),
             ],
@@ -586,42 +587,9 @@ class _ZonePin extends StatelessWidget {
     child: GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
-      child: CustomPaint(size: const Size(44, 50), painter: _PinPainter(color)),
+      child: CustomPaint(size: const Size(44, 50), painter: MapPinPainter(color)),
     ),
   );
-}
-
-/// Epingle coloree, cernee de blanc, avec un point blanc au centre.
-class _PinPainter extends CustomPainter {
-  const _PinPainter(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final r = w * 0.36;
-    final c = Offset(w / 2, r + 3);
-    final tip = Offset(w / 2, size.height - 2);
-    final path = Path()
-      ..moveTo(tip.dx, tip.dy)
-      ..cubicTo(c.dx - r * 0.55, tip.dy - r * 0.9, c.dx - r, c.dy + r * 0.75, c.dx - r, c.dy)
-      ..arcToPoint(Offset(c.dx + r, c.dy), radius: Radius.circular(r))
-      ..cubicTo(c.dx + r, c.dy + r * 0.75, c.dx + r * 0.55, tip.dy - r * 0.9, tip.dx, tip.dy)
-      ..close();
-    canvas.drawShadow(path, const Color(0xFF081E3C), 3, false);
-    canvas.drawPath(path, Paint()..color = color);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..color = Colors.white,
-    );
-    canvas.drawCircle(c, r * 0.38, Paint()..color = Colors.white);
-  }
-
-  @override
-  bool shouldRepaint(_PinPainter old) => old.color != color;
 }
 
 class _StationDot extends StatelessWidget {
@@ -644,20 +612,6 @@ class _StationDot extends StatelessWidget {
         ),
         child: Icon(LucideIcons.droplet, size: 14, color: station.severity == Severity.normal ? AppColors.primary : station.severity.color),
       ),
-    ),
-  );
-}
-
-class _MeDot extends StatelessWidget {
-  const _MeDot();
-
-  @override
-  Widget build(BuildContext context) => Container(
-    decoration: BoxDecoration(
-      color: AppColors.primary,
-      shape: BoxShape.circle,
-      border: Border.all(color: Colors.white, width: 3),
-      boxShadow: [BoxShadow(color: AppColors.primary.withValues(alpha: 0.4), blurRadius: 10, spreadRadius: 4)],
     ),
   );
 }

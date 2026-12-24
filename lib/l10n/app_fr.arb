@@ -749,5 +749,191 @@
         "type": "int"
       }
     }
-  }
+  },
+  "routeMyPosition": "Ma position",
+  "routeLocating": "Recherche de votre position…",
+  "routeComputing": "Calcul d'un trajet sans eau…",
+  "routeFrom": "Départ",
+  "routeTo": "Arrivée",
+  "routeChange": "Changer",
+  "routeSearchHint": "Rue, quartier ou lieu",
+  "routeNoResult": "Aucune adresse trouvée.",
+  "routeWhereTo": "Où allez-vous ?",
+  "routeWhereToHint": "Nous calculons un trajet qui évite les rues inondées.",
+  "routePickTo": "Choisir l'arrivée",
+  "routeNoFlood": "Aucune rue inondée",
+  "routeNearFlood": "Passe près d'une zone inondée",
+  "routeTitleVia": "Passez par {via}",
+  "@routeTitleVia": {
+    "placeholders": {
+      "via": {
+        "type": "String"
+      }
+    }
+  },
+  "routeTitleTo": "Vers {place}",
+  "@routeTitleTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routeFacts": "{minutes} min, {km} km, vérifié à {time}",
+  "@routeFacts": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "km": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "routeAvoided": "{zone} évitée",
+  "@routeAvoided": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "routeLevelTrend": "{level}, {trend, select, rising{et ça monte.} falling{et ça baisse.} other{stable.}}",
+  "@routeLevelTrend": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "trend": {
+        "type": "String"
+      }
+    }
+  },
+  "routeDetour": "{minutes, plural, =1{Détour d'une minute.} other{Détour de {minutes} minutes.}}",
+  "@routeDetour": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "routeStart": "Démarrer",
+  "routeSave": "Enregistrer dans mes trajets",
+  "routeSaved": "Trajet enregistré. Nous vous préviendrons si l'eau le coupe.",
+  "routeAlreadySaved": "Ce trajet est déjà enregistré.",
+  "routeOpenError": "Impossible d'ouvrir la navigation sur ce téléphone.",
+  "routeNotFound": "Aucun trajet sans eau n'a été trouvé. Restez où vous êtes en hauteur ou rejoignez un lieu sûr.",
+  "sheltersNearYou": "Lieux sûrs autour de vous",
+  "sheltersSubtitle": "Des points hauts où attendre que l'eau baisse.",
+  "sheltersEmpty": "Aucun lieu sûr recensé près de vous.",
+  "sheltersWalk": "{distance}, {minutes} min à pied",
+  "@sheltersWalk": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sheltersGoNearest": "Aller au plus proche",
+  "sheltersImSafe": "J'y suis, prévenir mes proches",
+  "familyAdd": "Ajouter un proche",
+  "familySafeQuestion": "Tout va bien de votre côté ?",
+  "familySafeHint": "{count, plural, =0{Prévenez vos proches d'un seul geste.} =1{Prévenez votre proche d'un seul geste.} other{Prévenez vos {count} proches d'un seul geste.}}",
+  "@familySafeHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "familyImSafe": "Je suis en sécurité",
+  "familyWhere": "Où en sont-ils ?",
+  "familyStatusSafe": "En sécurité, {time}",
+  "@familyStatusSafe": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyStatusHelp": "Demande de l'aide, {time}",
+  "@familyStatusHelp": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "familyNoAnswer": "Pas encore de réponse",
+  "familyPending": "Invitation envoyée",
+  "familyEmpty": "Ajoutez vos proches pour les prévenir en un geste et voir le niveau de leur zone.",
+  "familyNeedHelp": "J'ai besoin d'aide",
+  "familyPrivacy": "Chaque proche doit accepter votre invitation. Vous voyez le niveau de sa zone, jamais sa position exacte.",
+  "familySafeSent": "Vos proches savent que vous êtes en sécurité.",
+  "familyHelpSent": "Vos proches ont été prévenus que vous avez besoin d'aide.",
+  "familyCall": "Appeler {name}",
+  "@familyCall": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "familyInviteHint": "Il recevra un SMS pour accepter de partager le niveau de sa zone.",
+  "familyInviteName": "Nom",
+  "familyInviteSend": "Envoyer l'invitation",
+  "familyInviteSent": "Invitation envoyée.",
+  "familyInviteInvalid": "Indiquez un nom et un numéro valide.",
+  "profileFamilyCount": "{count, plural, =0{Aucun proche suivi} =1{1 personne suivie} other{{count} personnes suivies}}",
+  "@profileFamilyCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sosSentTitle": "SOS envoyé",
+  "sosSentAt": "à {time}",
+  "@sosSentAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosSentPlaceAt": "{place}, à {time}",
+  "@sosSentPlaceAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sosStepSent": "Envoyé",
+  "sosStepReceived": "Reçu par les autorités",
+  "sosStepTeam": "Équipe prévenue",
+  "sosStepTeamHint": "Vous serez averti ici",
+  "sosCall180": "Appeler aussi le 180",
+  "sosBeFound": "Pour être repéré plus vite",
+  "sosLight": "Lampe",
+  "sosSiren": "Sirène",
+  "sosSirenStop": "Arrêter",
+  "sosSirenText": "Au secours ! Je suis ici !",
+  "sosBattery": "Batterie",
+  "sosBatteryTitle": "Économiser la batterie",
+  "sosBatteryTip1": "Baissez la luminosité de l'écran.",
+  "sosBatteryTip2": "Activez le mode économie d'énergie.",
+  "sosBatteryTip3": "Fermez les applications inutiles, gardez Overflow ouverte.",
+  "sosBatteryTip4": "N'appelez que les secours et vos proches, en appels courts.",
+  "sosLightClose": "Touchez l'écran pour éteindre la lampe.",
+  "sosOutOfDanger": "Je suis hors de danger"
 }

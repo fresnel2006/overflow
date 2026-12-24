@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -9,6 +10,7 @@ import '../../../core/errors/app_exception.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/services/geocoding_service.dart';
 import '../../../core/services/location_service.dart';
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_card.dart';
@@ -17,6 +19,7 @@ import '../../auth/presentation/auth_providers.dart';
 import '../data/emergency_repositories.dart';
 import '../domain/emergency.dart';
 import 'emergency_providers.dart';
+import 'sos_sent_screen.dart';
 import 'voice_guide.dart';
 
 /// Ouvre la fiche Urgence : appel direct des secours, SOS geolocalise, partage de position.
@@ -56,7 +59,6 @@ class EmergencySheet extends ConsumerStatefulWidget {
 class _EmergencySheetState extends ConsumerState<EmergencySheet> {
   var _sendingSos = false;
   var _sharing = false;
-  SosReceipt? _receipt;
   String? _error;
 
   /// Position GPS si possible, sinon centre de la commune suivie.
@@ -83,6 +85,7 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
       final (point, precise) = await _position();
       final address = precise ? await _address(point!) : null;
       final user = ref.read(currentUserProvider);
+      final sentAt = DateTime.now();
       final receipt = await ref.read(emergencyRepositoryProvider).sendSos(
         SosRequest(
           commune: address?.commune?.name ?? ref.read(userCommuneProvider),
@@ -94,8 +97,13 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
           phone: user?.phone,
         ),
       );
-      if (mounted) setState(() => _receipt = receipt);
       HapticFeedback.heavyImpact();
+      if (!mounted) return;
+      // Ecran de suivi du SOS a la place de la feuille.
+      final router = GoRouter.of(context);
+      final place = address == null ? null : (address.commune == null ? address.name : '${address.commune!.name}, ${address.name}');
+      Navigator.of(context).pop();
+      router.push(Routes.sosSent, extra: SosSentArgs(sentAt: sentAt, receivedAt: receipt.receivedAt, place: place));
     } on AppException catch (e) {
       if (mounted) setState(() => _error = e is NetworkException ? l.emergencySosOffline : describeError(l, e).message);
     } finally {
@@ -162,40 +170,13 @@ class _EmergencySheetState extends ConsumerState<EmergencySheet> {
             const SizedBox(height: 16),
 
             // SOS geolocalise vers les autorites.
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              child: _receipt == null
-                  ? PrimaryButton(
-                      key: const ValueKey('sos'),
-                      label: l.emergencySendSos,
-                      icon: LucideIcons.send,
-                      color: AppColors.danger,
-                      height: 60,
-                      loading: _sendingSos,
-                      onPressed: _sendSos,
-                    )
-                  : Container(
-                      key: const ValueKey('sent'),
-                      padding: const EdgeInsets.all(14),
-                      decoration: BoxDecoration(color: AppColors.successSoft, borderRadius: BorderRadius.circular(AppRadius.md)),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(LucideIcons.circleCheck, color: AppColors.success, size: 22),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(l.emergencySosSent(_receipt!.id), style: AppText.title.copyWith(color: AppColors.successText)),
-                                const SizedBox(height: 2),
-                                Text(l.emergencySosSentDetail, style: AppText.caption.copyWith(color: AppColors.textPrimary)),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+            PrimaryButton(
+              label: l.emergencySendSos,
+              icon: LucideIcons.send,
+              color: AppColors.danger,
+              height: 60,
+              loading: _sendingSos,
+              onPressed: _sendSos,
             ),
             const SizedBox(height: 7),
             Text(l.emergencySosHint, textAlign: TextAlign.center, style: AppText.bodyMuted.copyWith(fontSize: 12.5)),

@@ -2548,6 +2548,444 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Consigne {current} sur {total}'**
   String guideProgress(int current, int total);
+
+  /// No description provided for @routeMyPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ma position'**
+  String get routeMyPosition;
+
+  /// No description provided for @routeLocating.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recherche de votre position…'**
+  String get routeLocating;
+
+  /// No description provided for @routeComputing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calcul d\'un trajet sans eau…'**
+  String get routeComputing;
+
+  /// No description provided for @routeFrom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get routeFrom;
+
+  /// No description provided for @routeTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée'**
+  String get routeTo;
+
+  /// No description provided for @routeChange.
+  ///
+  /// In fr, this message translates to:
+  /// **'Changer'**
+  String get routeChange;
+
+  /// No description provided for @routeSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rue, quartier ou lieu'**
+  String get routeSearchHint;
+
+  /// No description provided for @routeNoResult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune adresse trouvée.'**
+  String get routeNoResult;
+
+  /// No description provided for @routeWhereTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où allez-vous ?'**
+  String get routeWhereTo;
+
+  /// No description provided for @routeWhereToHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous calculons un trajet qui évite les rues inondées.'**
+  String get routeWhereToHint;
+
+  /// No description provided for @routePickTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir l\'arrivée'**
+  String get routePickTo;
+
+  /// No description provided for @routeNoFlood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune rue inondée'**
+  String get routeNoFlood;
+
+  /// No description provided for @routeNearFlood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passe près d\'une zone inondée'**
+  String get routeNearFlood;
+
+  /// No description provided for @routeTitleVia.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passez par {via}'**
+  String routeTitleVia(String via);
+
+  /// No description provided for @routeTitleTo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vers {place}'**
+  String routeTitleTo(String place);
+
+  /// No description provided for @routeFacts.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes} min, {km} km, vérifié à {time}'**
+  String routeFacts(int minutes, String km, String time);
+
+  /// No description provided for @routeAvoided.
+  ///
+  /// In fr, this message translates to:
+  /// **'{zone} évitée'**
+  String routeAvoided(String zone);
+
+  /// No description provided for @routeLevelTrend.
+  ///
+  /// In fr, this message translates to:
+  /// **'{level}, {trend, select, rising{et ça monte.} falling{et ça baisse.} other{stable.}}'**
+  String routeLevelTrend(String level, String trend);
+
+  /// No description provided for @routeDetour.
+  ///
+  /// In fr, this message translates to:
+  /// **'{minutes, plural, =1{Détour d\'une minute.} other{Détour de {minutes} minutes.}}'**
+  String routeDetour(int minutes);
+
+  /// No description provided for @routeStart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Démarrer'**
+  String get routeStart;
+
+  /// No description provided for @routeSave.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer dans mes trajets'**
+  String get routeSave;
+
+  /// No description provided for @routeSaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trajet enregistré. Nous vous préviendrons si l\'eau le coupe.'**
+  String get routeSaved;
+
+  /// No description provided for @routeAlreadySaved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce trajet est déjà enregistré.'**
+  String get routeAlreadySaved;
+
+  /// No description provided for @routeOpenError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d\'ouvrir la navigation sur ce téléphone.'**
+  String get routeOpenError;
+
+  /// No description provided for @routeNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun trajet sans eau n\'a été trouvé. Restez où vous êtes en hauteur ou rejoignez un lieu sûr.'**
+  String get routeNotFound;
+
+  /// No description provided for @sheltersNearYou.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieux sûrs autour de vous'**
+  String get sheltersNearYou;
+
+  /// No description provided for @sheltersSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des points hauts où attendre que l\'eau baisse.'**
+  String get sheltersSubtitle;
+
+  /// No description provided for @sheltersEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun lieu sûr recensé près de vous.'**
+  String get sheltersEmpty;
+
+  /// No description provided for @sheltersWalk.
+  ///
+  /// In fr, this message translates to:
+  /// **'{distance}, {minutes} min à pied'**
+  String sheltersWalk(String distance, int minutes);
+
+  /// No description provided for @sheltersGoNearest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aller au plus proche'**
+  String get sheltersGoNearest;
+
+  /// No description provided for @sheltersImSafe.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'y suis, prévenir mes proches'**
+  String get sheltersImSafe;
+
+  /// No description provided for @familyAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un proche'**
+  String get familyAdd;
+
+  /// No description provided for @familySafeQuestion.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout va bien de votre côté ?'**
+  String get familySafeQuestion;
+
+  /// No description provided for @familySafeHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Prévenez vos proches d\'un seul geste.} =1{Prévenez votre proche d\'un seul geste.} other{Prévenez vos {count} proches d\'un seul geste.}}'**
+  String familySafeHint(int count);
+
+  /// No description provided for @familyImSafe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis en sécurité'**
+  String get familyImSafe;
+
+  /// No description provided for @familyWhere.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où en sont-ils ?'**
+  String get familyWhere;
+
+  /// No description provided for @familyStatusSafe.
+  ///
+  /// In fr, this message translates to:
+  /// **'En sécurité, {time}'**
+  String familyStatusSafe(String time);
+
+  /// No description provided for @familyStatusHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Demande de l\'aide, {time}'**
+  String familyStatusHelp(String time);
+
+  /// No description provided for @familyNoAnswer.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de réponse'**
+  String get familyNoAnswer;
+
+  /// No description provided for @familyPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation envoyée'**
+  String get familyPending;
+
+  /// No description provided for @familyEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez vos proches pour les prévenir en un geste et voir le niveau de leur zone.'**
+  String get familyEmpty;
+
+  /// No description provided for @familyNeedHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai besoin d\'aide'**
+  String get familyNeedHelp;
+
+  /// No description provided for @familyPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque proche doit accepter votre invitation. Vous voyez le niveau de sa zone, jamais sa position exacte.'**
+  String get familyPrivacy;
+
+  /// No description provided for @familySafeSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos proches savent que vous êtes en sécurité.'**
+  String get familySafeSent;
+
+  /// No description provided for @familyHelpSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos proches ont été prévenus que vous avez besoin d\'aide.'**
+  String get familyHelpSent;
+
+  /// No description provided for @familyCall.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler {name}'**
+  String familyCall(String name);
+
+  /// No description provided for @familyInviteHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il recevra un SMS pour accepter de partager le niveau de sa zone.'**
+  String get familyInviteHint;
+
+  /// No description provided for @familyInviteName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom'**
+  String get familyInviteName;
+
+  /// No description provided for @familyInviteSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer l\'invitation'**
+  String get familyInviteSend;
+
+  /// No description provided for @familyInviteSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Invitation envoyée.'**
+  String get familyInviteSent;
+
+  /// No description provided for @familyInviteInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indiquez un nom et un numéro valide.'**
+  String get familyInviteInvalid;
+
+  /// No description provided for @profileFamilyCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun proche suivi} =1{1 personne suivie} other{{count} personnes suivies}}'**
+  String profileFamilyCount(int count);
+
+  /// No description provided for @sosSentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'SOS envoyé'**
+  String get sosSentTitle;
+
+  /// No description provided for @sosSentAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'à {time}'**
+  String sosSentAt(String time);
+
+  /// No description provided for @sosSentPlaceAt.
+  ///
+  /// In fr, this message translates to:
+  /// **'{place}, à {time}'**
+  String sosSentPlaceAt(String place, String time);
+
+  /// No description provided for @sosStepSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé'**
+  String get sosStepSent;
+
+  /// No description provided for @sosStepReceived.
+  ///
+  /// In fr, this message translates to:
+  /// **'Reçu par les autorités'**
+  String get sosStepReceived;
+
+  /// No description provided for @sosStepTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe prévenue'**
+  String get sosStepTeam;
+
+  /// No description provided for @sosStepTeamHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous serez averti ici'**
+  String get sosStepTeamHint;
+
+  /// No description provided for @sosCall180.
+  ///
+  /// In fr, this message translates to:
+  /// **'Appeler aussi le 180'**
+  String get sosCall180;
+
+  /// No description provided for @sosBeFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour être repéré plus vite'**
+  String get sosBeFound;
+
+  /// No description provided for @sosLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lampe'**
+  String get sosLight;
+
+  /// No description provided for @sosSiren.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sirène'**
+  String get sosSiren;
+
+  /// No description provided for @sosSirenStop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter'**
+  String get sosSirenStop;
+
+  /// No description provided for @sosSirenText.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au secours ! Je suis ici !'**
+  String get sosSirenText;
+
+  /// No description provided for @sosBattery.
+  ///
+  /// In fr, this message translates to:
+  /// **'Batterie'**
+  String get sosBattery;
+
+  /// No description provided for @sosBatteryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Économiser la batterie'**
+  String get sosBatteryTitle;
+
+  /// No description provided for @sosBatteryTip1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Baissez la luminosité de l\'écran.'**
+  String get sosBatteryTip1;
+
+  /// No description provided for @sosBatteryTip2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activez le mode économie d\'énergie.'**
+  String get sosBatteryTip2;
+
+  /// No description provided for @sosBatteryTip3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermez les applications inutiles, gardez Overflow ouverte.'**
+  String get sosBatteryTip3;
+
+  /// No description provided for @sosBatteryTip4.
+  ///
+  /// In fr, this message translates to:
+  /// **'N\'appelez que les secours et vos proches, en appels courts.'**
+  String get sosBatteryTip4;
+
+  /// No description provided for @sosLightClose.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez l\'écran pour éteindre la lampe.'**
+  String get sosLightClose;
+
+  /// No description provided for @sosOutOfDanger.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis hors de danger'**
+  String get sosOutOfDanger;
 }
 
 class _AppLocalizationsDelegate
