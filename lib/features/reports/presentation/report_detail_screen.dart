@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/widgets/buttons.dart';
 import '../../../core/widgets/headers.dart';
+import '../../../core/widgets/photo_sheet.dart';
 import '../../../core/widgets/state_views.dart';
 import '../domain/citizen_report.dart';
 import 'report_providers.dart';
@@ -34,7 +31,6 @@ class ReportDetailScreen extends ConsumerWidget {
         onRetry: () => ref.invalidate(reportByIdProvider(reportId)),
         data: (r) {
           final hasPhoto = r.localPhotoPath != null || r.photoUrl != null;
-          final top = MediaQuery.paddingOf(context).top;
           final sheet = _Sheet(report: r);
           if (!hasPhoto) {
             return SkyBackground(
@@ -48,37 +44,7 @@ class ReportDetailScreen extends ConsumerWidget {
               ),
             );
           }
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.light,
-            child: Stack(
-              children: [
-                SingleChildScrollView(
-                  child: Stack(
-                    children: [
-                      SizedBox(height: 316, width: double.infinity, child: ReportPhoto(report: r)),
-                      Padding(
-                        padding: const EdgeInsets.only(top: 286),
-                        child: DecoratedBox(
-                          decoration: const BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
-                          child: sheet,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  left: 20,
-                  top: top + 22,
-                  child: CircleIconButton(
-                    icon: LucideIcons.arrowLeft,
-                    size: 46,
-                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-                    onPressed: () => context.canPop() ? context.pop() : context.go(Routes.reports),
-                  ),
-                ),
-              ],
-            ),
-          );
+          return PhotoSheetPage(photo: ReportPhoto(report: r), fallback: Routes.reports, child: sheet);
         },
       ),
     );

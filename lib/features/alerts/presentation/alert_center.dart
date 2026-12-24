@@ -10,6 +10,7 @@ import '../../../core/network/api_client.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/services/notification_service.dart';
 import '../../auth/presentation/auth_providers.dart';
+import '../../kit/presentation/kit_providers.dart';
 import '../../profile/presentation/settings_providers.dart';
 import '../data/push_service.dart';
 import '../domain/flood_alert.dart';
@@ -51,6 +52,7 @@ class _AlertCenterState extends ConsumerState<AlertCenter> {
       if (next.$1 != null) {
         notifications.requestPermission();
         _startPush(next.$2 ?? 'Cocody');
+        _remindKit();
       }
     }, fireImmediately: true);
     ref.listenManual(alertRepositoryProvider, (_, _) => _listenIncoming());
@@ -119,8 +121,24 @@ class _AlertCenterState extends ConsumerState<AlertCenter> {
     if (mine && alert.severity == Severity.danger && alert.active) _open(alert.id);
   }
 
+  /// Rappel annuel du kit d'urgence, avant la saison des pluies.
+  void _remindKit() {
+    final kit = ref.read(kitProvider.notifier);
+    final now = DateTime.now();
+    if (!kit.reminderDue(now) || !mounted) return;
+    final l = AppLocalizations.of(context);
+    ref.read(notificationServiceProvider).show(id: _kitPayload, title: l.kitTitle, body: l.kitReminderBody, channelName: l.notifChannelName, urgent: false);
+    kit.markReminded(now);
+  }
+
+  static const _kitPayload = 'kit';
+
   void _open(String alertId) {
     if (ref.read(currentUserProvider) == null) return;
+    if (alertId == _kitPayload) {
+      ref.read(routerProvider).push(Routes.kit);
+      return;
+    }
     ref.read(routerProvider).push(Routes.alert(alertId));
   }
 

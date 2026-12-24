@@ -2332,6 +2332,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Photos : RyansWorld (CC BY-SA 3.0, recadrée), djebi abraham philippe (recolorée), Ariel Nathan Ada Mbita et Mat Napo (Unsplash), Fquasie et Esthee2010 (CC BY-SA 4.0, recadrées), Yannick Ikombe (CC0). Cartes : Mapbox, contributeurs OpenStreetMap.'**
   String get termsCreditsBody;
+
+  /// No description provided for @kitWaterFood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Eau et biscuits pour 2 jours'**
+  String get kitWaterFood;
+
+  /// No description provided for @kitTorch.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lampe torche et piles'**
+  String get kitTorch;
+
+  /// No description provided for @kitPowerBank.
+  ///
+  /// In fr, this message translates to:
+  /// **'Batterie externe chargée'**
+  String get kitPowerBank;
+
+  /// No description provided for @kitIdCopies.
+  ///
+  /// In fr, this message translates to:
+  /// **'Copies des pièces d\'identité'**
+  String get kitIdCopies;
+
+  /// No description provided for @kitFirstAid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trousse de premiers soins'**
+  String get kitFirstAid;
+
+  /// No description provided for @kitMedicine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Médicaments habituels'**
+  String get kitMedicine;
+
+  /// No description provided for @kitPaperNumbers.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéros importants sur papier'**
+  String get kitPaperNumbers;
+
+  /// No description provided for @kitHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gardez le sac en hauteur, dans un endroit connu de toute la famille.'**
+  String get kitHint;
+
+  /// No description provided for @kitRemindMe.
+  ///
+  /// In fr, this message translates to:
+  /// **'Me le rappeler avant les pluies'**
+  String get kitRemindMe;
+
+  /// No description provided for @kitReminderPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel prévu avant les pluies'**
+  String get kitReminderPlanned;
+
+  /// No description provided for @kitReminderOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous vous le rappellerons en mars, avant la saison des pluies.'**
+  String get kitReminderOn;
+
+  /// No description provided for @kitReminderOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rappel annulé.'**
+  String get kitReminderOff;
+
+  /// No description provided for @kitReminderBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'La saison des pluies approche : vérifiez votre kit d\'urgence.'**
+  String get kitReminderBody;
+
+  /// No description provided for @kitOffline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre liste reste disponible sans internet.'**
+  String get kitOffline;
+
+  /// No description provided for @kitProgressSemantics.
+  ///
+  /// In fr, this message translates to:
+  /// **'{done} objets prêts sur {total}'**
+  String kitProgressSemantics(int done, int total);
 }
 
 class _AppLocalizationsDelegate

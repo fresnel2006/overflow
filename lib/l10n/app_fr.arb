@@ -693,5 +693,30 @@
   "settingsDisplay": "Affichage",
   "settingsSimpleModeDesc": "Grandes images et voix, presque rien à lire",
   "termsCredits": "Crédits",
-  "termsCreditsBody": "Photos : RyansWorld (CC BY-SA 3.0, recadrée), djebi abraham philippe (recolorée), Ariel Nathan Ada Mbita et Mat Napo (Unsplash), Fquasie et Esthee2010 (CC BY-SA 4.0, recadrées), Yannick Ikombe (CC0). Cartes : Mapbox, contributeurs OpenStreetMap."
+  "termsCreditsBody": "Photos : RyansWorld (CC BY-SA 3.0, recadrée), djebi abraham philippe (recolorée), Ariel Nathan Ada Mbita et Mat Napo (Unsplash), Fquasie et Esthee2010 (CC BY-SA 4.0, recadrées), Yannick Ikombe (CC0). Cartes : Mapbox, contributeurs OpenStreetMap.",
+  "kitWaterFood": "Eau et biscuits pour 2 jours",
+  "kitTorch": "Lampe torche et piles",
+  "kitPowerBank": "Batterie externe chargée",
+  "kitIdCopies": "Copies des pièces d'identité",
+  "kitFirstAid": "Trousse de premiers soins",
+  "kitMedicine": "Médicaments habituels",
+  "kitPaperNumbers": "Numéros importants sur papier",
+  "kitHint": "Gardez le sac en hauteur, dans un endroit connu de toute la famille.",
+  "kitRemindMe": "Me le rappeler avant les pluies",
+  "kitReminderPlanned": "Rappel prévu avant les pluies",
+  "kitReminderOn": "Nous vous le rappellerons en mars, avant la saison des pluies.",
+  "kitReminderOff": "Rappel annulé.",
+  "kitReminderBody": "La saison des pluies approche : vérifiez votre kit d'urgence.",
+  "kitOffline": "Votre liste reste disponible sans internet.",
+  "kitProgressSemantics": "{done} objets prêts sur {total}",
+  "@kitProgressSemantics": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -1276,4 +1276,54 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get termsCreditsBody =>
       'Photos : RyansWorld (CC BY-SA 3.0, recadrée), djebi abraham philippe (recolorée), Ariel Nathan Ada Mbita et Mat Napo (Unsplash), Fquasie et Esthee2010 (CC BY-SA 4.0, recadrées), Yannick Ikombe (CC0). Cartes : Mapbox, contributeurs OpenStreetMap.';
+
+  @override
+  String get kitWaterFood => 'Eau et biscuits pour 2 jours';
+
+  @override
+  String get kitTorch => 'Lampe torche et piles';
+
+  @override
+  String get kitPowerBank => 'Batterie externe chargée';
+
+  @override
+  String get kitIdCopies => 'Copies des pièces d\'identité';
+
+  @override
+  String get kitFirstAid => 'Trousse de premiers soins';
+
+  @override
+  String get kitMedicine => 'Médicaments habituels';
+
+  @override
+  String get kitPaperNumbers => 'Numéros importants sur papier';
+
+  @override
+  String get kitHint =>
+      'Gardez le sac en hauteur, dans un endroit connu de toute la famille.';
+
+  @override
+  String get kitRemindMe => 'Me le rappeler avant les pluies';
+
+  @override
+  String get kitReminderPlanned => 'Rappel prévu avant les pluies';
+
+  @override
+  String get kitReminderOn =>
+      'Nous vous le rappellerons en mars, avant la saison des pluies.';
+
+  @override
+  String get kitReminderOff => 'Rappel annulé.';
+
+  @override
+  String get kitReminderBody =>
+      'La saison des pluies approche : vérifiez votre kit d\'urgence.';
+
+  @override
+  String get kitOffline => 'Votre liste reste disponible sans internet.';
+
+  @override
+  String kitProgressSemantics(int done, int total) {
+    return '$done objets prêts sur $total';
+  }
 }
