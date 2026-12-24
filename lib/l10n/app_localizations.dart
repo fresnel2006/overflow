@@ -2242,6 +2242,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Courbe du niveau d\'eau sur 24 heures, dernière mesure {cm} cm'**
   String stationChartSemantics(int cm);
+
+  /// No description provided for @weatherTodayIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aujourd\'hui, {commune}'**
+  String weatherTodayIn(String commune);
+
+  /// No description provided for @weatherConfidenceLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Indice de confiance'**
+  String get weatherConfidenceLabel;
+
+  /// No description provided for @weatherFooter.
+  ///
+  /// In fr, this message translates to:
+  /// **'{commune}, Abidjan, mis à jour {time}'**
+  String weatherFooter(String commune, String time);
 }
 
 class _AppLocalizationsDelegate

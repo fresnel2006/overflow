@@ -631,5 +631,25 @@
         "type": "int"
       }
     }
+  },
+  "weatherTodayIn": "Aujourd'hui, {commune}",
+  "@weatherTodayIn": {
+    "placeholders": {
+      "commune": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherConfidenceLabel": "Indice de confiance",
+  "weatherFooter": "{commune}, Abidjan, mis à jour {time}",
+  "@weatherFooter": {
+    "placeholders": {
+      "commune": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
   }
 }

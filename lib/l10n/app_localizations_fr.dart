@@ -1218,4 +1218,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String stationChartSemantics(int cm) {
     return 'Courbe du niveau d\'eau sur 24 heures, dernière mesure $cm cm';
   }
+
+  @override
+  String weatherTodayIn(String commune) {
+    return 'Aujourd\'hui, $commune';
+  }
+
+  @override
+  String get weatherConfidenceLabel => 'Indice de confiance';
+
+  @override
+  String weatherFooter(String commune, String time) {
+    return '$commune, Abidjan, mis à jour $time';
+  }
 }

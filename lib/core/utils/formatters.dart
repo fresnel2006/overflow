@@ -6,6 +6,7 @@ abstract final class Fmt {
   static final _date = DateFormat('dd/MM/yyyy', 'fr');
   static final _dayShort = DateFormat('EEE', 'fr');
   static final _dayLong = DateFormat('EEEE d MMMM', 'fr');
+  static final _weekday = DateFormat('EEEE', 'fr');
 
   static DateTime _local(DateTime d) => d.toLocal();
 
@@ -21,6 +22,12 @@ abstract final class Fmt {
   /// Sam
   static String dayShort(DateTime d) {
     final s = _dayShort.format(_local(d)).replaceAll('.', '');
+    return s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
+  }
+
+  /// Samedi
+  static String weekday(DateTime d) {
+    final s = _weekday.format(_local(d));
     return s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
   }
 
